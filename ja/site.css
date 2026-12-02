@@ -103,5 +103,6 @@ a.card:hover, .card:target { border-color: var(--accent); }
 }
 @media (max-width: 37rem) {
   .plan-grid, .model-grid { grid-template-columns: 1fr; }
+  .section-head .plan-summary { font-size: .8125rem; }
   .site-nav, .footer-nav { gap: 0 1rem; }
 }
