@@ -240,7 +240,7 @@
 :HL["/nagiport-api-preview/_next/static/media/ff17789a36c9897a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/nagiport-api-preview/_next/static/css/b3aed0bbe2145de5.css","style"]
 :HL["/nagiport-api-preview/_next/static/css/8216696456075d37.css","style"]
-:HL["/nagiport-api-preview/_next/static/css/4bb1d2d02ef45b7a.css","style"]
+:HL["/nagiport-api-preview/_next/static/css/8ad961771ade95c0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"sDxfR9MhpKOFKhiN6ivFS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"6Vl_kcM32HKsoVrw7P_zS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
