@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ひとつのAPIで4つのAIモデル。Nagiportのモデルと円建ての月額プランを確認できます。">
+  <meta name="theme-color" content="#03080a">
+  <title>Nagiport API｜日本語プレビュー</title>
+  <link rel="canonical" href="https://kyonhuo.github.io/nagiport-api-preview/ja/">
+  <link rel="alternate" hreflang="ja" href="https://kyonhuo.github.io/nagiport-api-preview/ja/">
+  <link rel="alternate" hreflang="en-US" href="https://kyonhuo.github.io/nagiport-api-preview/">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">N</span>Nagiport</a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <a href="./" aria-current="page">ホーム</a>
+<a href="./models/">モデル</a>
+<a href="./pricing/">料金</a>
+<a href="./guide/">利用案内</a>
+      </nav>
+      <a class="language" href="./../" lang="en" hreflang="en-US">English</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1><span>ひとつのAPIで、</span><span>4つのAIモデル。</span></h1>
+          <p>文章作成、コード、推論。用途に合わせてモデルを選べる、円建てのAI APIです。</p>
+          <div class="actions"><a class="button primary" href="models/">モデルを見る</a><a class="button" href="pricing/">料金を見る</a></div>
+          <dl class="hero-stats">
+            <div><dt>月額（税別・試算）</dt><dd>¥3,000〜</dd></div>
+            <div><dt>掲載モデル</dt><dd>4種類</dd></div>
+            <div><dt>上限超過の請求（予定）</dt><dd>¥0</dd></div>
+          </dl>
+          <p class="note">現在はプレビューです。APIキーの発行・ログイン・決済は準備中です。</p>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i>
+          <span class="node orbit-core" style="--x:50%;--y:50%">N</span>
+          <span class="node" style="--x:25%;--y:67%">D</span>
+          <span class="node" style="--x:70%;--y:31%">K</span>
+          <span class="node" style="--x:45%;--y:30%">Q</span>
+          <span class="node" style="--x:81%;--y:54%">G</span>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="models">
+      <div class="wrap">
+        <div class="section-head"><h2>モデル一覧</h2><p>100万トークンあたりの単価です。金額は税別の試算です。</p></div>
+        <div class="grid model-grid">
+<a class="card" href="models/#deepseek-v4.1-flash-1017">
+  <div class="model-heading"><span class="model-letter" aria-hidden="true">D</span><div>
+    <h3>DeepSeek V4.1 Flash 1017</h3>
+    <code>nagiport/deepseek-v4.1-flash-1017</code>
+  </div></div>
+  <dl class="rates"><div><dt>入力</dt><dd>¥2.50</dd></div><div><dt>出力</dt><dd>¥19</dd></div></dl>
+</a>
+<a class="card" href="models/#kimi-k3.1-pro">
+  <div class="model-heading"><span class="model-letter" aria-hidden="true">K</span><div>
+    <h3>Kimi K3.1 Pro</h3>
+    <code>nagiport/kimi-k3.1-pro</code>
+  </div></div>
+  <dl class="rates"><div><dt>入力</dt><dd>¥60</dd></div><div><dt>出力</dt><dd>¥590</dd></div></dl>
+</a>
+<a class="card" href="models/#qwen3.8-27b-abliterated">
+  <div class="model-heading"><span class="model-letter" aria-hidden="true">Q</span><div>
+    <h3>Qwen3.8 27B Abliterated</h3>
+    <code>nagiport/qwen3.8-27b-abliterated</code>
+  </div></div>
+  <dl class="rates"><div><dt>入力</dt><dd>¥55</dd></div><div><dt>出力</dt><dd>¥250</dd></div></dl>
+</a>
+<a class="card" href="models/#glm-5.3-flash">
+  <div class="model-heading"><span class="model-letter" aria-hidden="true">G</span><div>
+    <h3>GLM 5.3 Flash</h3>
+    <code>nagiport/glm-5.3-flash</code>
+  </div></div>
+  <dl class="rates"><div><dt>入力</dt><dd>¥23</dd></div><div><dt>出力</dt><dd>¥75</dd></div></dl>
+</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head"><h2>月額プラン</h2><p>どのプランでも4モデルを同じ単価で使えます。利用枠を使い切ると停止し、追加請求は発生しない設計です。</p></div>
+        <div class="grid plan-grid">
+<article class="card plan">
+  <h3>スターター</h3>
+  <p class="price">¥3,000 <small>／月（税別）</small></p>
+  <p class="quota">月3,000円分の利用枠（1倍）</p>
+</article>
+<article class="card plan featured">
+  <h3>スタンダード</h3>
+  <p class="price">¥6,000 <small>／月（税別）</small></p>
+  <p class="quota">月6,000円分の利用枠（2倍）</p>
+</article>
+<article class="card plan">
+  <h3>プロ</h3>
+  <p class="price">¥9,000 <small>／月（税別）</small></p>
+  <p class="quota">月9,000円分の利用枠（3倍）</p>
+</article>
+        </div>
+        <div class="actions"><a class="button" href="pricing/">料金とモデル別単価を見る</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <small>© 2026 Nagiport</small>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="./" aria-current="page">ホーム</a>
+<a href="./models/">モデル</a>
+<a href="./pricing/">料金</a>
+<a href="./guide/">利用案内</a>
+      </nav>
+      <a class="language" href="./../" lang="en" hreflang="en-US">English</a>
+    </div>
+  </footer>
+</body>
+</html>
