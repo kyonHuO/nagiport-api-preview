@@ -108,7 +108,7 @@ a.card:hover, .card:target { border-color: var(--accent); }
 .rates dt { font-size: .84rem; color: var(--muted); }
 .rates dd { margin: 0; font-weight: 700; }
 .plan-compare-value, .rates dd, .hero-stats dd { font-variant-numeric: tabular-nums; }
-.plan { display: flex; flex-direction: column; align-items: flex-start; }
+.plan { display: flex; flex-direction: column; align-items: flex-start; container-type: inline-size; }
 .plan.featured { border-color: #a98a55; }
 .price {
   font-size: 1.85rem;
@@ -121,8 +121,12 @@ a.card:hover, .card:target { border-color: var(--accent); }
 .price small { font-size: .8rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
 .plan p:last-child { margin-bottom: 0; }
 .plan-compare { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
-.plan-compare-label { display: block; white-space: nowrap; }
-.plan-compare-value { display: block; margin-top: .1rem; color: var(--accent); font-size: 1.45rem; font-weight: 700; line-height: 1.35; }
+.plan-compare-line {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: clamp(.8rem, 5.4cqi, .9rem);
+}
+.plan-compare-value { color: var(--accent); font-size: 1.12em; font-weight: 700; }
 .plan-compare small { display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; font-weight: 400; }
 .plan-features { display: grid; gap: .45rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: .92rem; }
 .plan-features li { display: flex; gap: .5rem; align-items: flex-start; }
@@ -149,7 +153,7 @@ a.card:hover, .card:target { border-color: var(--accent); }
   .hero-grid { grid-template-columns: 1fr; padding-block: 0 2.5rem; }
   .orbit { grid-row: 1; width: min(100%, 26rem); height: 11.5rem; margin-inline: auto; }
 }
-@media (max-width: 56rem) {
+@media (max-width: 68rem) {
   .plan-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 37rem) {
