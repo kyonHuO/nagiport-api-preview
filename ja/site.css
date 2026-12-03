@@ -1,10 +1,33 @@
 @font-face {
-  font-family: "Geist";
-  src: url("../fonts/geist-latin.woff2") format("woff2");
+  font-family: "Nagiport Japanese Sans";
+  src: url("../fonts/japanese-sans-400.woff2") format("woff2");
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  unicode-range: U+0020-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "Nagiport Japanese Sans";
+  src: url("../fonts/japanese-sans-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nagiport Japanese Sans";
+  src: url("../fonts/japanese-sans-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nagiport Japanese Sans";
+  src: url("../fonts/japanese-sans-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
@@ -30,7 +53,7 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--background);
-  font-family: "Geist", "Noto Sans JP", sans-serif;
+  font-family: "Nagiport Japanese Sans", "Noto Sans JP", sans-serif;
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: 0.02em;
