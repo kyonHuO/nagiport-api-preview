@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("../fonts/noto-sans-jp-preview.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --background: #03080a;
@@ -7,8 +15,8 @@
   --muted: #b0babc;
   --accent: #d8a865;
   --ink: #1a1206;
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
-  line-height: 1.65;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  line-height: 1.7;
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--text); background: var(--background); }
@@ -16,9 +24,9 @@ a { color: inherit; text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 p { margin: 0 0 1em; }
-h1, h2, h3 { margin: 0; line-height: 1.24; }
-h1 { font-size: clamp(2.6rem, 5.8vw, 5.15rem); letter-spacing: -.05em; }
-h2 { font-size: clamp(1.65rem, 3.4vw, 2.65rem); letter-spacing: -.035em; }
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.35; }
+h1 { font-size: clamp(2.1rem, 5.5vw, 4.65rem); }
+h2 { font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
 h3 { font-size: 1.18rem; }
 .wrap { width: min(100% - 2 * clamp(1rem, 5vw, 4rem), 76rem); margin-inline: auto; }
 .skip { position: absolute; z-index: 2; inset: .5rem auto auto .5rem; padding: .5rem; background: var(--background); transform: translateY(-150%); }
@@ -78,18 +86,19 @@ a.card:hover, .card:target { border-color: var(--accent); }
 .rates { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; margin: 1rem 0 0; }
 .rates dt { font-size: .84rem; color: var(--muted); }
 .rates dd { margin: 0; font-weight: 700; }
+.price, .plan-compare-value, .rates dd, .hero-stats dd { font-variant-numeric: tabular-nums; }
 .plan { display: flex; flex-direction: column; align-items: flex-start; }
 .plan.featured { border-color: #a98a55; }
-.price { font-size: 1.85rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; margin-block: .65rem .4rem; }
+.price { font-size: 1.85rem; font-weight: 700; line-height: 1.35; margin-block: .65rem .4rem; }
 .price small { font-size: .8rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
 .plan p:last-child { margin-bottom: 0; }
 .plan-compare { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
-.plan-compare-value { display: block; margin-top: .1rem; color: var(--accent); font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
-.plan-compare small { display: inline-block; margin-left: .4rem; color: var(--muted); font-size: .72rem; font-weight: 500; letter-spacing: 0; vertical-align: .15em; }
+.plan-compare-value { display: block; margin-top: .1rem; color: var(--accent); font-size: 1.45rem; font-weight: 700; line-height: 1.35; }
+.plan-compare small { display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; font-weight: 400; }
 .plan-features { display: grid; gap: .45rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: .92rem; }
 .plan-features li { display: flex; gap: .5rem; align-items: flex-start; }
 .plan-features li::before { content: "✓"; flex: none; color: var(--accent); font-weight: 800; line-height: 1.5; }
-.plan-note { margin-top: auto; padding-top: 1.1rem; color: var(--muted); font-size: .78rem; }
+.plan-note { margin-top: auto; padding-top: 1.1rem; color: var(--muted); font-size: .875rem; }
 .plan-note a { color: inherit; }
 .conditions { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--muted); font-size: .9rem; }
 .conditions li + li { margin-top: .25rem; }
