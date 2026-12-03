@@ -147,7 +147,9 @@ a.card:hover, .card:target { border-color: var(--accent); }
 .plan-compare-line {
   display: inline-block;
   white-space: nowrap;
-  font-size: clamp(.8rem, 5.4cqi, .9rem);
+  font-size: .9rem;
+  font-size: min(.9rem, 4.65cqi);
+  letter-spacing: 0;
 }
 .plan-compare-value { color: var(--accent); font-size: 1.12em; font-weight: 700; }
 .plan-compare small { display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; font-weight: 400; }
@@ -183,4 +185,7 @@ a.card:hover, .card:target { border-color: var(--accent); }
   .model-grid { grid-template-columns: 1fr; }
   .section-head .plan-summary { font-size: .8125rem; }
   .site-nav, .footer-nav { gap: 0 1rem; }
+}
+@media (max-width: 23rem) {
+  .plan { padding-inline: .65rem; }
 }
