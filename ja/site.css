@@ -142,6 +142,14 @@ a.card:hover, .card:target { border-color: var(--accent); }
   margin-block: .65rem .4rem;
 }
 .price small { font-size: .8rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.price-usd {
+  display: block;
+  margin-top: .15rem;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
 .plan p:last-child { margin-bottom: 0; }
 .plan-compare { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
 .plan-compare-line {
