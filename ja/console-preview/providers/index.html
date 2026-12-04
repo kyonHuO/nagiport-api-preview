@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>プロバイダー | Nagiport Console</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../workspace.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="toolbar">
+      <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span> Nagiport</a>
+      <span class="divider" aria-hidden="true">/</span><span>デモワークスペース</span>
+      <a class="preview-link" href="../">プレビュー一覧</a>
+    </div>
+    <nav aria-label="ワークスペース画面"><a href="../">概要</a><a href="../activity/">Activity</a><a href="../go/">Go</a><a href="../api/">API</a><a href="../providers/" aria-current="page">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/">Settings</a></nav>
+  </header>
+  <main>
+    <div class="page-heading"><h1>プロバイダー</h1><span class="badge">サンプルデータ</span></div>
+    <div class="split"><section class="panel "><div class="panel-head"><h2>プロバイダー</h2><p>自分のプロバイダーキーでモデルを使えます。<a href="../api/">Nagiport管理のモデル一覧</a></p></div><div class="section-action"><button class="action" type="button" data-demo-action>プロバイダーキーを追加</button></div><div class="empty"><strong>接続済みのプロバイダーはありません</strong><p>プロバイダーを接続すると、ここに接続状況が表示されます。</p></div></section><section class="panel "><div class="panel-head"><h2>人気のプロバイダー</h2><p>設定できるプロバイダーの例</p></div><div class="list"><div class="row"><div><strong>Anthropic</strong><p>Claudeモデル</p></div><button class="action" type="button" data-demo-action>接続プレビュー</button></div><div class="row"><div><strong>OpenAI</strong><p>GPTモデル</p></div><button class="action" type="button" data-demo-action>接続プレビュー</button></div><div class="row"><div><strong>Google</strong><p>Geminiモデル</p></div><button class="action" type="button" data-demo-action>接続プレビュー</button></div><div class="row"><div><strong>Azure</strong><p>Azure OpenAI</p></div><button class="action" type="button" data-demo-action>接続プレビュー</button></div><div class="row"><div><strong>AWS Bedrock</strong><p>マネージドモデル</p></div><button class="action" type="button" data-demo-action>接続プレビュー</button></div><div class="row"><div><strong>Google Vertex AI</strong><p>Vertex AIモデル</p></div><button class="action" type="button" data-demo-action>接続プレビュー</button></div></div></section></div>
+    <p class="notice" id="demo-notice" role="status" hidden>このプレビューでは設定や接続は変更されません。</p>
+  </main>
+</body>
+</html>

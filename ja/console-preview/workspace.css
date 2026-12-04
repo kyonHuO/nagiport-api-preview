@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --background: #161616;
+  --surface: #1b1b1b;
+  --panel: #202020;
+  --line: #383838;
+  --text: #fafafa;
+  --muted: #afafaf;
+  --accent: #b1e4ae;
+  font: 13px/1.6 Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.header { border-bottom: 1px solid var(--line); }
+.toolbar, .header nav { display: flex; align-items: center; margin: auto; width: min(100% - 2.5rem, 96rem); }
+.toolbar { min-height: 48px; gap: .9rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; }
+.mark { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--text); color: var(--background); border-radius: 3px; }
+.divider, .preview-link { color: var(--muted); }
+.preview-link { margin-inline-start: auto; white-space: nowrap; }
+.header nav { overflow-x: auto; gap: .4rem; }
+.header nav a { padding: .65rem .85rem; text-decoration: none; border-bottom: 2px solid transparent; color: var(--muted); white-space: nowrap; }
+.header nav a:hover, .header nav a[aria-current] { color: var(--text); }
+.header nav a[aria-current] { border-bottom-color: var(--text); }
+main { width: min(100% - 2.5rem, 96rem); margin: 1.6rem auto 4rem; }
+.page-heading { display: flex; align-items: center; gap: .9rem; margin-block-end: 1.2rem; flex-wrap: wrap; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.65rem; font-weight: 650; }
+h2 { font-size: 1.18rem; font-weight: 650; }
+p, small { color: var(--muted); }
+.split { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; }
+.panel + .panel { margin-block-start: 1rem; }
+.split > .panel { margin-block-start: 0; }
+.panel-head { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.panel-head p { margin-block-start: .25rem; }
+.row { padding: .85rem 1.25rem; display: flex; gap: .8rem; align-items: center; justify-content: space-between; }
+.row + .row { border-top: 1px solid var(--line); }
+.badge { color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: .3rem; padding: .17rem .52rem; white-space: nowrap; }
+.badge.ok { color: var(--accent); }
+.action, input, select { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: .35rem; min-height: 34px; padding: .4rem .75rem; }
+.action { cursor: pointer; }
+.action:not(:disabled):hover { border-color: var(--muted); }
+.action:disabled { color: var(--muted); cursor: default; }
+.action.danger { border-color: #593a3a; }
+.section-action { padding: .85rem 1.25rem; }
+.empty { padding: 2.2rem 1.25rem; text-align: center; color: var(--muted); }
+.empty strong { color: var(--text); }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; padding: .8rem 1.25rem; }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: start; }
+th, td { padding: .75rem 1.25rem; border-top: 1px solid var(--line); text-align: start; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; }
+td small { display: block; }
+.meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1rem 1.25rem; border-block: 1px solid var(--line); }
+.meter { display: grid; grid-template-columns: 1fr auto; gap: .25rem; align-items: center; }
+progress { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.notice { position: fixed; inset: auto 1rem 1rem auto; padding: .7rem 1rem; border: 1px solid var(--line); background: #252525; color: var(--text); border-radius: .4rem; max-width: calc(100% - 2rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 48rem) {
+  .split, .meters { grid-template-columns: 1fr; }
+  .header nav, .toolbar, main { width: calc(100% - 1.5rem); }
+  .row { flex-wrap: wrap; }
+}

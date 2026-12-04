@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>ワークスペース設定 | Nagiport Console</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../workspace.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="toolbar">
+      <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span> Nagiport</a>
+      <span class="divider" aria-hidden="true">/</span><span>デモワークスペース</span>
+      <a class="preview-link" href="../">プレビュー一覧</a>
+    </div>
+    <nav aria-label="ワークスペース画面"><a href="../">概要</a><a href="../activity/">Activity</a><a href="../go/">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/" aria-current="page">Settings</a></nav>
+  </header>
+  <main>
+    <div class="page-heading"><h1>ワークスペース設定</h1><span class="badge">サンプルデータ</span></div>
+    <section class="panel "><div class="panel-head"><h2>一般</h2><p>ワークスペースのプロフィール</p></div><div class="list"><div class="row"><div><strong>表示名</strong><p>Nagiport Demo</p></div><span class="badge ">サンプル</span></div><div class="row"><div><strong>画像</strong><p>デモアイコン</p></div><button class="action" type="button" data-demo-action>画像を追加</button></div></div></section><section class="panel "><div class="panel-head"><h2>ワークスペース</h2><p>ワークスペースのアクセスと設定を確認します。</p></div><div class="list"><div class="row"><div><strong>メンバー権限</strong><p>サンプル管理者</p></div><span class="badge ">管理者</span></div><div class="row"><div><strong>ワークスペース</strong><p>デモ環境</p></div><button class="action" type="button" data-demo-action>設定を確認</button></div></div></section><section class="panel "><div class="panel-head"><h2>法務</h2><p>ワークスペースの利用規約やデータ管理を確認します。</p></div><div class="list"><div class="row"><div><strong>利用規約・データ管理</strong><p>設定項目のプレビュー</p></div><button class="action" type="button" data-demo-action>表示</button></div></div></section><section class="panel "><div class="panel-head"><h2>ワークスペースの削除</h2><p>管理者向けの設定項目です。</p></div><div class="section-action"><button type="button" class="action danger" disabled>削除</button></div></section>
+    <p class="notice" id="demo-notice" role="status" hidden>このプレビューでは設定や接続は変更されません。</p>
+  </main>
+</body>
+</html>

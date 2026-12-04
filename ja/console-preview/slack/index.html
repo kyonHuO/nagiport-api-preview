@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Slack連携 | Nagiport Console</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../workspace.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="toolbar">
+      <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span> Nagiport</a>
+      <span class="divider" aria-hidden="true">/</span><span>デモワークスペース</span>
+      <a class="preview-link" href="../">プレビュー一覧</a>
+    </div>
+    <nav aria-label="ワークスペース画面"><a href="../">概要</a><a href="../activity/">Activity</a><a href="../go/">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/" aria-current="page">Slack</a><a href="../workspace-settings/">Settings</a></nav>
+  </header>
+  <main>
+    <div class="page-heading"><h1>Slack連携</h1><span class="badge">サンプルデータ</span></div>
+    <section class="panel "><div class="panel-head"><h2>Slack連携</h2><p>Slackからワークスペースのモデルを使うための連携プレビューです。</p></div><div class="list"><div class="row"><div><strong>Slackワークスペース</strong><p>接続先が設定されるとここに表示されます。</p></div><span class="badge ">未接続</span></div></div><div class="section-action"><button class="action" type="button" data-demo-action>Slackに接続</button></div></section><section class="panel "><div class="panel-head"><h2>メンバー</h2><p>連携済みのチャンネルを使うメンバーを管理します。</p></div><div class="section-action"><button class="action" type="button" data-demo-action>メンバーを招待</button></div></section>
+    <p class="notice" id="demo-notice" role="status" hidden>このプレビューでは設定や接続は変更されません。</p>
+  </main>
+</body>
+</html>

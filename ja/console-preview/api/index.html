@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>モデルと料金 | Nagiport Console</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../workspace.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="toolbar">
+      <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span> Nagiport</a>
+      <span class="divider" aria-hidden="true">/</span><span>デモワークスペース</span>
+      <a class="preview-link" href="../">プレビュー一覧</a>
+    </div>
+    <nav aria-label="ワークスペース画面"><a href="../">概要</a><a href="../activity/">Activity</a><a href="../go/">Go</a><a href="../api/" aria-current="page">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/">Settings</a></nav>
+  </header>
+  <main>
+    <div class="page-heading"><h1>モデルと料金</h1><span class="badge">サンプルデータ</span></div>
+    <section class="panel "><div class="panel-head"><h2>モデル</h2><p>利用可能なモデルとサンプル単価を確認できます。</p></div>
+      <div class="filters">
+        <label><span class="sr-only">モデルを検索</span><input type="search" placeholder="モデルを検索" data-model-query></label>
+        <label><span class="sr-only">モデルの状態</span><select data-model-state><option value="">すべて</option><option>有効</option><option>無料</option><option>予約済み</option><option>未設定</option></select></label>
+      </div><p class="empty" data-no-models hidden>該当するモデルがありません。</p><div class="table-wrap"><table><thead><tr><th scope="col">モデル</th><th scope="col">状態</th><th scope="col">入力 / 100万トークン</th><th scope="col">出力 / 100万トークン</th></tr></thead><tbody><tr data-model="Atlas Chat Nagiport" data-state="有効"><td><strong>Atlas Chat</strong><small>Nagiport</small></td><td><span class="badge ok">有効</span></td><td>¥120</td><td>¥480</td></tr><tr data-model="Atlas Mini Nagiport" data-state="無料"><td><strong>Atlas Mini</strong><small>Nagiport</small></td><td><span class="badge ok">無料</span></td><td>¥0</td><td>¥0</td></tr><tr data-model="Sora Reasoning Sora Labs" data-state="予約済み"><td><strong>Sora Reasoning</strong><small>Sora Labs</small></td><td><span class="badge ">予約済み</span></td><td>¥280</td><td>¥920</td></tr><tr data-model="Pine Code Pine AI" data-state="有効"><td><strong>Pine Code</strong><small>Pine AI</small></td><td><span class="badge ok">有効</span></td><td>¥90</td><td>¥360</td></tr><tr data-model="Kumo Vision Kumo Labs" data-state="未設定"><td><strong>Kumo Vision</strong><small>Kumo Labs</small></td><td><span class="badge ">未設定</span></td><td>¥150</td><td>¥520</td></tr></tbody></table></div></section>
+    <p class="notice" id="demo-notice" role="status" hidden>このプレビューでは設定や接続は変更されません。</p>
+  </main>
+</body>
+</html>

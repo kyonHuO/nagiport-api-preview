@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>プラン・利用枠 | Nagiport Console</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../workspace.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="toolbar">
+      <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span> Nagiport</a>
+      <span class="divider" aria-hidden="true">/</span><span>デモワークスペース</span>
+      <a class="preview-link" href="../">プレビュー一覧</a>
+    </div>
+    <nav aria-label="ワークスペース画面"><a href="../">概要</a><a href="../activity/">Activity</a><a href="../go/" aria-current="page">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/">Settings</a></nav>
+  </header>
+  <main>
+    <div class="page-heading"><h1>プラン・利用枠</h1><span class="badge">サンプルデータ</span></div>
+    <section class="panel "><div class="panel-head"><h2>Goサブスクリプション</h2><p>サンプルプランの利用枠と更新日を確認します。</p></div><div class="list"><div class="row"><div><strong>デモプラン</strong><p>次回更新 2027年1月1日</p></div><span class="badge ok">有効</span></div></div><div class="meters"><div class="meter"><label for="limit-0">5時間</label><strong>18%</strong><progress id="limit-0" value="18" max="100">18%</progress></div><div class="meter"><label for="limit-1">週次</label><strong>32%</strong><progress id="limit-1" value="32" max="100">32%</progress></div><div class="meter"><label for="limit-2">月次</label><strong>46%</strong><progress id="limit-2" value="46" max="100">46%</progress></div></div><div class="section-action"><button class="action" type="button" data-demo-action>サブスクリプションを管理</button></div></section><section class="panel "><div class="panel-head"><h2>モデル</h2><p>Goで利用できるモデルの例</p></div><p class="empty" data-no-models hidden>該当するモデルがありません。</p><div class="table-wrap"><table><thead><tr><th scope="col">モデル</th><th scope="col">利用設定</th></tr></thead><tbody><tr data-model="Atlas Chat Nagiport" data-state="有効"><td><strong>Atlas Chat</strong><small>Nagiport</small></td><td><span class="badge ok">有効</span></td></tr><tr data-model="Atlas Mini Nagiport" data-state="無料"><td><strong>Atlas Mini</strong><small>Nagiport</small></td><td><span class="badge ok">無料</span></td></tr><tr data-model="Sora Reasoning Sora Labs" data-state="予約済み"><td><strong>Sora Reasoning</strong><small>Sora Labs</small></td><td><span class="badge ">予約済み</span></td></tr><tr data-model="Pine Code Pine AI" data-state="有効"><td><strong>Pine Code</strong><small>Pine AI</small></td><td><span class="badge ok">有効</span></td></tr><tr data-model="Kumo Vision Kumo Labs" data-state="未設定"><td><strong>Kumo Vision</strong><small>Kumo Labs</small></td><td><span class="badge ">未設定</span></td></tr></tbody></table></div></section>
+    <p class="notice" id="demo-notice" role="status" hidden>このプレビューでは設定や接続は変更されません。</p>
+  </main>
+</body>
+</html>
