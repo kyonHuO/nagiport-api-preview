@@ -1,26 +1,42 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
-  <title>プラン・利用枠 | Nagiport Console</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'none'; base-uri 'none'">
+  <title>Go | Nagiport Console</title>
   <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../console-config.js"></script>
   <script defer src="../workspace.js"></script>
 </head>
-<body>
-  <header class="header">
-    <div class="toolbar">
-      <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span> Nagiport</a>
-      <span class="divider" aria-hidden="true">/</span><span>デモワークスペース</span>
-      <a class="preview-link" href="../">プレビュー一覧</a>
+<body data-console-page="go">
+  <header class="topbar">
+    <a class="brand" aria-label="Nagiport home" href="../../">N</a><span class="top-divider"></span>
+    <span class="workspace-marker" data-workspace-initial aria-hidden="true">D</span><span data-workspace-name>Demo</span>
+    <div class="top-actions"><a href="../go/" data-copy="quota" data-sample>◔ Go 46% used</a>
+      <button type="button" data-search-open aria-label="Search console">⌕ <kbd>⌘K</kbd></button>
+      <a class="avatar" aria-label="Account settings" href="../workspace-settings/#account">D</a>
     </div>
-    <nav aria-label="ワークスペース画面"><a href="../">概要</a><a href="../activity/">Activity</a><a href="../go/" aria-current="page">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/">Settings</a></nav>
   </header>
-  <main>
-    <div class="page-heading"><h1>プラン・利用枠</h1><span class="badge">サンプルデータ</span></div>
-    <section class="panel "><div class="panel-head"><h2>Goサブスクリプション</h2><p>サンプルプランの利用枠と更新日を確認します。</p></div><div class="list"><div class="row"><div><strong>デモプラン</strong><p>次回更新 2027年1月1日</p></div><span class="badge ok">有効</span></div></div><div class="meters"><div class="meter"><label for="limit-0">5時間</label><strong>18%</strong><progress id="limit-0" value="18" max="100">18%</progress></div><div class="meter"><label for="limit-1">週次</label><strong>32%</strong><progress id="limit-1" value="32" max="100">32%</progress></div><div class="meter"><label for="limit-2">月次</label><strong>46%</strong><progress id="limit-2" value="46" max="100">46%</progress></div></div><div class="section-action"><button class="action" type="button" data-demo-action>サブスクリプションを管理</button></div></section><section class="panel "><div class="panel-head"><h2>モデル</h2><p>Goで利用できるモデルの例</p></div><p class="empty" data-no-models hidden>該当するモデルがありません。</p><div class="table-wrap"><table><thead><tr><th scope="col">モデル</th><th scope="col">利用設定</th></tr></thead><tbody><tr data-model="Atlas Chat Nagiport" data-state="有効"><td><strong>Atlas Chat</strong><small>Nagiport</small></td><td><span class="badge ok">有効</span></td></tr><tr data-model="Atlas Mini Nagiport" data-state="無料"><td><strong>Atlas Mini</strong><small>Nagiport</small></td><td><span class="badge ok">無料</span></td></tr><tr data-model="Sora Reasoning Sora Labs" data-state="予約済み"><td><strong>Sora Reasoning</strong><small>Sora Labs</small></td><td><span class="badge ">予約済み</span></td></tr><tr data-model="Pine Code Pine AI" data-state="有効"><td><strong>Pine Code</strong><small>Pine AI</small></td><td><span class="badge ok">有効</span></td></tr><tr data-model="Kumo Vision Kumo Labs" data-state="未設定"><td><strong>Kumo Vision</strong><small>Kumo Labs</small></td><td><span class="badge ">未設定</span></td></tr></tbody></table></div></section>
-    <p class="notice" id="demo-notice" role="status" hidden>このプレビューでは設定や接続は変更されません。</p>
-  </main>
+  <div class="window">
+    <div class="tabs"><nav aria-label="Console tabs"><a href="../activity/">Activity</a><a href="../go/" aria-current="page">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/">Settings</a></nav><button type="button" class="button connect-agents" data-action="connect-agents">◩ Connect other coding agents</button></div>
+    <div class="mode" data-console-mode>Demo</div>
+    <p class="connection-status" data-connection-status role="status" hidden></p>
+    <main data-console-content>
+<div class="layout wide split">
+  <div class="stack">
+    <section><div class="heading"><div><h1>Go Subscription</h1><p>Low cost coding models for everyone · <a href="../../pricing/">Learn more</a></p></div><button type="button" class="button " data-action="subscription">Manage subscription</button></div>
+      <div data-panel="subscription"><div data-example><div class="card"><div class="row"><span>Providers<small>Control data training and model regions.</small></span><button type="button" class="button " data-action="privacy">Manage privacy</button></div><div class="row"><span>Extra Usage<small>Use your balance after reaching the limits.</small></span><input class="switch" type="checkbox" aria-label="Extra usage"></div><div class="row"><span><strong class="large">$0.00</strong> <small class="inline">available credit</small></span><button type="button" class="button " data-action="credits">Buy credits</button></div></div></div></div>
+    </section>
+    <section><div class="heading"><div><h2>Models</h2><p>Only enabled models are available with Go.</p></div><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input type="search" aria-label="Search models" placeholder="Search" data-model-search></label><button type="button" class="button icon" data-action="model-options">⋯</button></div></div><div data-panel="models"><div data-example><div class="card models"><div class="row model-header"><span>Model</span><span>Enabled</span></div><div class="model row" data-model="Atlas Chat atlas-chat" data-tags="enabled"><span>Atlas Chat<small>atlas-chat</small></span><input class="switch" type="checkbox" aria-label="Enable Atlas Chat" checked></div><div class="model row" data-model="Atlas Mini atlas-mini" data-tags="enabled free"><span>Atlas Mini<small>atlas-mini</small></span><input class="switch" type="checkbox" aria-label="Enable Atlas Mini" checked></div><div class="model row" data-model="Sora Reasoning sora-reasoning" data-tags="enabled reserved"><span>Sora Reasoning<small>sora-reasoning</small></span><input class="switch" type="checkbox" aria-label="Enable Sora Reasoning" checked></div><div class="model row" data-model="Pine Code pine-code" data-tags="enabled"><span>Pine Code<small>pine-code</small></span><input class="switch" type="checkbox" aria-label="Enable Pine Code" checked></div><div class="model row" data-model="Kumo Vision kumo-vision" data-tags="enabled"><span>Kumo Vision<small>kumo-vision</small></span><input class="switch" type="checkbox" aria-label="Enable Kumo Vision" checked></div><div class="model row" data-model="Cedar Flash cedar-flash" data-tags="enabled"><span>Cedar Flash<small>cedar-flash</small></span><input class="switch" type="checkbox" aria-label="Enable Cedar Flash" checked></div><div class="model row" data-model="Nova Lite nova-lite" data-tags=""><span>Nova Lite<small>nova-lite</small></span><input class="switch" type="checkbox" aria-label="Enable Nova Lite"></div><div class="model row" data-model="Wave Code wave-code" data-tags=""><span>Wave Code<small>wave-code</small></span><input class="switch" type="checkbox" aria-label="Enable Wave Code"></div></div><p class="no-models" data-no-models hidden>No matching models.</p></div></div></section>
+  </div>
+  <aside class="limit-aside" aria-label="Usage limits"><div data-panel="limits"><div data-example><div class="card"><div class="meter"><div><span>5-hour window <b>8% used</b></span><span class="muted">Resets in 2h 20m</span></div><progress max="100" value="8" aria-label="5-hour window"></progress></div><div class="meter"><div><span>Weekly <b>27% used</b></span><span class="muted">Resets in 3d 6h</span></div><progress max="100" value="27" aria-label="Weekly"></progress></div><div class="meter"><div><span>Monthly <b>46% used</b></span><span class="muted">Resets in 12d 3h</span></div><progress max="100" value="46" aria-label="Monthly"></progress></div></div></div></div></aside>
+</div></main>
+  </div>
+  <dialog id="console-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="button icon close" aria-label="Close">×</button></form>
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+  </dialog>
 </body>
 </html>

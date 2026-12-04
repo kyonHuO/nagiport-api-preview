@@ -3,19 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ログイン画面のプレビュー | Nagiport</title>
-  <link rel="stylesheet" href="../preview.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'none'; base-uri 'none'">
+  <title>ログイン | Nagiport Console</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script defer src="../console-config.js"></script>
+  <script defer src="../workspace.js"></script>
 </head>
-<body>
-  <header><div><a href="../../">Nagiport</a></div></header>
-  <main>
-    <h1>ログイン画面のプレビュー</h1>
-    <p>これは画面プレビューです。公開ログインは準備中です。アカウント情報は入力できません。</p>
-    <nav aria-label="画面プレビュー"><a href="../">概要</a><a href="../login/" aria-current="page">ログイン画面</a><a href="../activity/">利用履歴</a><a href="../keys/">APIキー</a><a href="../models/">モデルと料金</a><a href="../billing/">契約・請求</a><a href="../settings/">アカウント設定</a><a href="../providers/">ログイン後のプロバイダー</a></nav>
-    <figure>
-      <figcaption>メールアドレスとパスワードでログイン</figcaption>
-      <picture><img src="../images/login.png" alt="ログイン画面のスクリーンショット"></picture>
-    </figure>
+<body class="login-page" data-console-page="login">
+  <main class="card login-card">
+    <a class="brand" aria-label="Nagiport home" href="../../">N</a>
+    <h1>Nagiport Console</h1>
+    <p data-login-copy>サンプルデータでコンソールを確認できます。</p>
+    <a class="button primary" data-login-action href="../activity/">コンソールを開く</a>
   </main>
 </body>
 </html>
