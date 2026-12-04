@@ -10,6 +10,7 @@
   <link rel="alternate" hreflang="ja" href="https://kyonhuo.github.io/nagiport-api-preview/ja/pricing/">
   <link rel="alternate" hreflang="en-US" href="https://kyonhuo.github.io/nagiport-api-preview/openrouter-pages/pricing.html">
   <link rel="stylesheet" href="../site.css?v=neutral-palette">
+  <link rel="stylesheet" href="./plan-picker-v1.css"><script src="./plan-picker-v1.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -27,50 +28,55 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <div class="wrap intro"><h1>料金</h1><p>月額プランは3種類です。どのプランでも、使えるモデルとトークン単価は共通です。</p></div>
+    <div class="wrap intro"><h1>料金プラン</h1><p>月額プランは3種類です。どのプランでも、使えるモデルとトークン単価は共通です。</p></div>
     <section class="wrap section" aria-labelledby="plans">
       <div class="section-head"><h2 id="plans">月額プラン</h2><p>未使用の利用枠は翌月まで繰り越せる予定です。利用枠を使い切ると停止し、追加請求はありません。</p></div>
-      <div class="grid plan-grid">
-<article class="card plan">
-  <h3>スターター</h3>
-  <p class="price">3,000円 <small>／月（税込）</small><span class="price-usd">約$18.75</span></p>
-  <p class="plan-compare"><span class="plan-compare-line">毎月の利用枠 <span class="plan-compare-value">3,000円分</span></span><small>有料プラン開始後の予定</small></p>
-  <ul class="plan-features">
-    <li>4モデルすべてにアクセス</li>
-    <li>キャッシュ割引対応</li>
-    <li>OpenAI互換API</li>
-    <li>未使用の利用枠は翌月まで繰り越し予定</li>
-    <li>上限を超えた追加請求なし</li>
-  </ul>
-  <p class="plan-note">上限と繰越は<a href="#comparison">利用枠のルール</a>に記載。</p>
-</article>
-<article class="card plan featured">
-  <h3>スタンダード</h3>
-  <p class="price">6,000円 <small>／月（税込）</small><span class="price-usd">約$37.50</span></p>
-  <p class="plan-compare"><span class="plan-compare-line">毎月の利用枠 <span class="plan-compare-value">6,000円分</span></span><small>有料プラン開始後の予定</small></p>
-  <ul class="plan-features">
-    <li>4モデルすべてにアクセス</li>
-    <li>キャッシュ割引対応</li>
-    <li>OpenAI互換API</li>
-    <li>未使用の利用枠は翌月まで繰り越し予定</li>
-    <li>上限を超えた追加請求なし</li>
-  </ul>
-  <p class="plan-note">上限と繰越は<a href="#comparison">利用枠のルール</a>に記載。</p>
-</article>
-<article class="card plan">
-  <h3>プロ</h3>
-  <p class="price">9,000円 <small>／月（税込）</small><span class="price-usd">約$56.25</span></p>
-  <p class="plan-compare"><span class="plan-compare-line">毎月の利用枠 <span class="plan-compare-value">9,000円分</span></span><small>有料プラン開始後の予定</small></p>
-  <ul class="plan-features">
-    <li>4モデルすべてにアクセス</li>
-    <li>キャッシュ割引対応</li>
-    <li>OpenAI互換API</li>
-    <li>未使用の利用枠は翌月まで繰り越し予定</li>
-    <li>上限を超えた追加請求なし</li>
-  </ul>
-  <p class="plan-note">上限と繰越は<a href="#comparison">利用枠のルール</a>に記載。</p>
-</article>
-      </div>
+      <div class="np-plan-picker" data-plan-picker>
+  <p class="np-plan-help" id="plan-preview-help">プラン選択はプレビューです。申込みや決済は発生しません。</p>
+  <p class="np-plan-swipe" id="plan-preview-swipe">左右にスワイプして3プランを比較</p>
+  <div class="np-plan-deck" role="group" aria-label="3つの料金プラン" aria-describedby="plan-preview-help" tabindex="0">
+    <article class="np-plan-card" aria-labelledby="plan-starter">
+      <h3 id="plan-starter">スターター</h3>
+      <p class="np-plan-price"><strong>3,000円</strong><span>月額・税込 <small>参考：約$18.75</small></span></p>
+      <p class="np-plan-allowance"><span>毎月の利用枠</span><strong>3,000円分</strong></p>
+      <ul class="np-plan-features" role="list">
+        <li><span aria-hidden="true">✓</span>4モデルすべてにアクセス</li>
+        <li><span aria-hidden="true">✓</span>キャッシュ割引対応</li>
+        <li><span aria-hidden="true">✓</span>OpenAI互換API</li>
+        <li><span aria-hidden="true">✓</span>未使用枠は翌月まで繰り越し予定</li>
+        <li><span aria-hidden="true">✓</span>上限を超えた追加請求なし</li>
+      </ul>
+      <button class="np-plan-button" type="button" data-plan-option data-name="スターター" data-yen="3,000" aria-label="スターターのプランを選択" aria-pressed="false" aria-describedby="plan-preview-help" hidden>プランを選択</button>
+    </article>
+    <article class="np-plan-card np-plan-featured" aria-labelledby="plan-standard">
+      <h3 id="plan-standard">スタンダード</h3>
+      <p class="np-plan-price"><strong>6,000円</strong><span>月額・税込 <small>参考：約$37.50</small></span></p>
+      <p class="np-plan-allowance"><span>毎月の利用枠</span><strong>6,000円分</strong></p>
+      <ul class="np-plan-features" role="list">
+        <li><span aria-hidden="true">✓</span>4モデルすべてにアクセス</li>
+        <li><span aria-hidden="true">✓</span>キャッシュ割引対応</li>
+        <li><span aria-hidden="true">✓</span>OpenAI互換API</li>
+        <li><span aria-hidden="true">✓</span>未使用枠は翌月まで繰り越し予定</li>
+        <li><span aria-hidden="true">✓</span>上限を超えた追加請求なし</li>
+      </ul>
+      <button class="np-plan-button" type="button" data-plan-option data-name="スタンダード" data-yen="6,000" aria-label="スタンダードのプランを選択" aria-pressed="false" aria-describedby="plan-preview-help" hidden>プランを選択</button>
+    </article>
+    <article class="np-plan-card" aria-labelledby="plan-pro">
+      <h3 id="plan-pro">プロ</h3>
+      <p class="np-plan-price"><strong>9,000円</strong><span>月額・税込 <small>参考：約$56.25</small></span></p>
+      <p class="np-plan-allowance"><span>毎月の利用枠</span><strong>9,000円分</strong></p>
+      <ul class="np-plan-features" role="list">
+        <li><span aria-hidden="true">✓</span>4モデルすべてにアクセス</li>
+        <li><span aria-hidden="true">✓</span>キャッシュ割引対応</li>
+        <li><span aria-hidden="true">✓</span>OpenAI互換API</li>
+        <li><span aria-hidden="true">✓</span>未使用枠は翌月まで繰り越し予定</li>
+        <li><span aria-hidden="true">✓</span>上限を超えた追加請求なし</li>
+      </ul>
+      <button class="np-plan-button" type="button" data-plan-option data-name="プロ" data-yen="9,000" aria-label="プロのプランを選択" aria-pressed="false" aria-describedby="plan-preview-help" hidden>プランを選択</button>
+    </article>
+  </div>
+  <p class="np-plan-selection" role="status" aria-live="polite"><span data-plan-status></span></p>
+</div>
       <p class="note">月額は税込です。月額の米ドル表記は1ドル＝160円で換算した参考額です。申し込みと決済は準備中です。</p>
     </section>
     <section class="wrap section" id="comparison" aria-labelledby="comparison-head">
