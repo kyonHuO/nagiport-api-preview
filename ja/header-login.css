@@ -1,0 +1,14 @@
+.header-actions { display: flex; align-items: center; gap: .45rem; margin-inline-start: auto; }
+.header-login { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; min-height: 44px; padding: 0 .7rem; border: 1px solid #505056; border-radius: .7rem; background: var(--panel); font-size: .875rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.header-login svg { flex: none; }
+.header-login:hover { background: #252529; border-color: #92929a; }
+@media (max-width: 58rem) {
+  .header-row { column-gap: .65rem; }
+  .header-row .site-nav { order: 3; width: 100%; border-top: 1px solid var(--line); }
+}
+@media (max-width: 25rem) {
+  .header-actions { gap: .15rem; }
+  .header-actions .language { padding-inline: .25rem; }
+  .header-login { padding-inline: .55rem; }
+  .header-login span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
