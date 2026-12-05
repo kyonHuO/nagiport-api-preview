@@ -1,64 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'none'; base-uri 'none'">
-  <title>Activity | Nagiport Console</title>
-  <link rel="stylesheet" href="../workspace.css">
-  <script defer src="../console-config.js"></script>
-  <script defer src="../workspace.js"></script>
+  <meta http-equiv="refresh" content="0;url=../login/">
+  <title>ログイン案内 | Nagiport</title>
 </head>
-<body data-console-page="activity">
-  <header class="topbar">
-    <a class="brand" aria-label="Nagiport home" href="../../">N</a><span class="top-divider"></span>
-    <span class="workspace-marker" data-workspace-initial aria-hidden="true">D</span><span data-workspace-name>Demo</span>
-    <div class="top-actions"><a href="../go/" data-copy="quota" data-sample>◔ Go 46% used</a>
-      <button type="button" data-search-open aria-label="Search console">⌕ <kbd>⌘K</kbd></button>
-      <a class="avatar" aria-label="Account settings" href="../workspace-settings/#account">D</a>
-    </div>
-  </header>
-  <div class="window">
-    <div class="tabs"><nav aria-label="Console tabs"><a href="../activity/" aria-current="page">Activity</a><a href="../go/">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/">Settings</a></nav></div>
-    <div class="mode" data-console-mode>Demo</div>
-    <p class="connection-status" data-connection-status role="status" hidden></p>
-    <main data-console-content>
-<div class="layout wide split">
-  <div class="stack">
-    <details class="card connect" data-sample><summary>Connect a client <b>· Connected</b><small>Once connected you can access everything available in Console.</small></summary><p>Demo workspace is ready. Connect a client through your Nagiport account.</p></details>
-    <section class="primary-summary">
-      <div class="heading"><div><h1>Monthly <span data-sample>46% used</span><span data-copy="usageTitle" hidden>usage</span></h1><p>Go usage · <span data-copy="renewal" data-sample>Renews Dec 25</span> <em data-sample>· On pace to hit the limit Dec 23</em></p></div><a href="../go/" class="button">My usage ›</a></div>
-      <div data-panel="usage"><div data-example>
-    <div class="chart" role="img" aria-label="Sample monthly usage and forecast">
-      <svg viewBox="0 0 760 240" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="chart-fill" x2="0" y2="1"><stop offset="0%" stop-color="#4c9d68" stop-opacity=".28"/><stop offset="100%" stop-color="#4c9d68" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0 8H760 M0 81H760 M0 154H760 M0 227H760" stroke="#333" stroke-dasharray="3 4" fill="none"/>
-        <path d="M0 227 L50 222 90 220 130 215 170 201 190 177 218 172 260 170 312 160 355 151 355 227Z" fill="url(#chart-fill)"/>
-        <path d="M0 227 L50 222 90 220 130 215 170 201 190 177 218 172 260 170 312 160 355 151" stroke="#73d890" stroke-width="2" fill="none"/>
-        <path d="M355 151L470 125 598 94 706 68 758 56" stroke="#e7bd69" stroke-width="2" fill="none"/>
-        <circle cx="355" cy="151" r="4.5" fill="#171717" stroke="#73d890" stroke-width="2"/>
-        <circle cx="758" cy="56" r="4.5" fill="#171717" stroke="#e7bd69" stroke-width="2"/>
-      </svg>
-      <div class="chart-times"><span>NOV 25</span><span>DEC 5</span><span>DEC 15</span><span>DEC 25</span></div>
-      <div class="chart-key"><span>Averaging 3.2% a day</span><span><b>❙</b> Usage &nbsp; <i>❙</i> Forecast &nbsp; · Monthly limit</span></div>
-    </div></div></div>
-    </section>
-    <div class="cards-three">
-      <section class="card tile-panel"><div class="heading"><div><h2>Limits</h2><p>When your Go usage resets</p></div></div><div data-panel="limits"><div data-example><div class="meter"><div><span>5-hour window <b>8% used</b></span><span class="muted">Resets in 2h 20m</span></div><progress max="100" value="8" aria-label="5-hour window"></progress></div><div class="meter"><div><span>Weekly <b>27% used</b></span><span class="muted">Resets in 3d 6h</span></div><progress max="100" value="27" aria-label="Weekly"></progress></div><div class="meter"><div><span>Monthly <b>46% used</b></span><span class="muted">Resets in 12d 3h</span></div><progress max="100" value="46" aria-label="Monthly"></progress></div></div></div></section>
-      <section class="card tile-panel"><div class="heading"><div><h2>Models</h2><p>Most used this period</p></div></div><div data-panel="top-models"><div data-example><div class="row"><span>Atlas Chat</span><span>64%</span></div><div class="row"><span>Atlas Mini</span><span>24%</span></div><div class="row"><span>Pine Code</span><span>12%</span></div></div></div></section>
-      <section class="card tile-panel"><div class="heading"><div><h2>Extra usage</h2><p>Requests and credit</p></div></div><div data-panel="credits"><div data-example><p class="muted">Off · Requests pause at a limit</p><div class="row"><span>Available credit</span><strong>$0.00</strong></div></div></div></section>
-    </div>
-  </div>
-  <aside class="stack">
-    <section id="logs"><div class="heading"><div><h2>Logs</h2><p>Recent requests</p></div><button type="button" class="button " data-action="logs">Details ›</button></div><div data-panel="logs"><div data-example><div class="log-bars" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="bright"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="bright"></i><i class=""></i><i class="bright"></i><i class=""></i><i class=""></i><i class=""></i><i class="bright"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="log"><span><b>200</b> Atlas Chat · Demo</span><span>1m ago</span></div><div class="log"><span><b>200</b> Pine Code · Demo</span><span>3m ago</span></div><div class="log"><span><b>200</b> Atlas Mini · Demo</span><span>5m ago</span></div><div class="log"><span><b>200</b> Kumo Vision · Demo</span><span>7m ago</span></div></div></div></section>
-    <section id="audit" class="audit"><div class="heading"><div><h2>Audit</h2><p>Workspace changes</p></div><button type="button" class="button " data-action="audit">Details ›</button></div><div data-panel="audit"><div data-example><p class="muted">No changes this week.</p><div class="audit-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div></section>
-  </aside>
-</div></main>
-  </div>
-  <dialog id="console-dialog" aria-labelledby="dialog-title">
-    <form method="dialog"><button class="button icon close" aria-label="Close">×</button></form>
-    <h2 id="dialog-title"></h2>
-    <div id="dialog-body"></div>
-  </dialog>
-</body>
+<body><a href="../login/">Nagiportのログイン案内を開く</a></body>
 </html>

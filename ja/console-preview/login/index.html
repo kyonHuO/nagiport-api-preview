@@ -3,18 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'none'; base-uri 'none'">
-  <title>ログイン | Nagiport Console</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>ログイン案内 | Nagiport</title>
   <link rel="stylesheet" href="../workspace.css">
-  <script defer src="../console-config.js"></script>
-  <script defer src="../workspace.js"></script>
 </head>
-<body class="login-page" data-console-page="login">
+<body class="login-page">
   <main class="card login-card">
-    <a class="brand" aria-label="Nagiport home" href="../../">N</a>
-    <h1>Nagiport Console</h1>
-    <p data-login-copy>公開デモでは、サンプルデータでコンソールの8画面を試せます。本アカウントでのログインは公開準備中です。</p>
-    <a class="button primary" data-login-action href="../activity/">コンソールのデモを開く</a>
+    <a class="brand" aria-label="Nagiport ホーム" href="../../">N</a>
+    <h1>Nagiport ログイン</h1>
+    <p>HomeServerでNagiportのローカル認証が起動しているときに、ログイン画面を開けます。</p>
+    <a class="button primary" href="http://127.0.0.1:18788/login">ローカルのログインを開く</a>
+    <p>登録・ログイン情報はHomeServer内のデータベースに保存されます。公開ログインは準備中です。</p>
   </main>
 </body>
 </html>

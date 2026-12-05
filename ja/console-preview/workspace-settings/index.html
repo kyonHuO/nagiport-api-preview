@@ -1,52 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'none'; base-uri 'none'">
-  <title>Settings | Nagiport Console</title>
-  <link rel="stylesheet" href="../workspace.css">
-  <script defer src="../console-config.js"></script>
-  <script defer src="../workspace.js"></script>
+  <meta http-equiv="refresh" content="0;url=../login/">
+  <title>ログイン案内 | Nagiport</title>
 </head>
-<body data-console-page="workspace-settings">
-  <header class="topbar">
-    <a class="brand" aria-label="Nagiport home" href="../../">N</a><span class="top-divider"></span>
-    <span class="workspace-marker" data-workspace-initial aria-hidden="true">D</span><span data-workspace-name>Demo</span>
-    <div class="top-actions"><a href="../go/" data-copy="quota" data-sample>◔ Go 46% used</a>
-      <button type="button" data-search-open aria-label="Search console">⌕ <kbd>⌘K</kbd></button>
-      <a class="avatar" aria-label="Account settings" href="../workspace-settings/#account">D</a>
-    </div>
-  </header>
-  <div class="window">
-    <div class="tabs"><nav aria-label="Console tabs"><a href="../activity/">Activity</a><a href="../go/">Go</a><a href="../api/">API</a><a href="../providers/">BYOK</a><a href="../controls/">Controls</a><a href="../mcp/">MCP</a><a href="../slack/">Slack</a><a href="../workspace-settings/" aria-current="page">Settings</a></nav><button type="button" class="button connect-agents" data-action="connect-agents">◩ Connect other coding agents</button></div>
-    <div class="mode" data-console-mode>Demo</div>
-    <p class="connection-status" data-connection-status role="status" hidden></p>
-    <main data-console-content>
-<div class="layout settings">
-  <aside class="settings-nav"><label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search settings" data-settings-search></label><p>Workspace</p><button type="button" data-settings-tab="general" aria-pressed="true">General</button><button type="button" data-settings-tab="members" aria-pressed="false">Members</button><button type="button" data-settings-tab="service-accounts" aria-pressed="false">Service accounts</button><button type="button" data-settings-tab="billing" aria-pressed="false">Billing</button><button type="button" data-settings-tab="security" aria-pressed="false">Security</button><button type="button" data-settings-tab="privacy" aria-pressed="false">Privacy</button><button type="button" data-settings-tab="speed-test" aria-pressed="false">Speed test</button><button type="button" data-settings-tab="account" aria-pressed="false">Account</button></aside>
-  <div>
-    <section data-settings-section="general">
-      <div class="heading"><div><h1>General</h1><p>Set up your workspace the way you like it.</p></div></div>
-      <h2>Workspace</h2><div data-panel="workspace"><div data-example>
-      <div class="card">
-        <div class="row"><span>Name<small>This name is used for display only.</small></span><input type="text" aria-label="Workspace name" value="Demo"></div>
-        <div class="row"><span>Avatar<small>Set an avatar for your workspace.</small></span><button type="button" class="button " data-action="avatar">Add image</button></div>
-        <div class="row"><span>Leaderboard visibility<small>Show the leaderboard to workspace members.</small></span><input class="switch" type="checkbox" aria-label="Leaderboard visibility" checked></div>
-        <div class="row"><span>Web Search<small>Enable web search for agents.</small></span><input class="switch" type="checkbox" aria-label="Web Search"></div>
-        <div class="row"><span>Member publishing<small>Let members share opt-in skills.</small></span><input class="switch" type="checkbox" aria-label="Member publishing" checked></div>
-      </div></div></div>
-      <h2>Legal</h2><div class="card"><a class="row" href="../../guide/"><span>Customer Terms<small>Terms and data handling</small></span><span>↗</span></a><a class="row" href="../../guide/"><span>Data Processing Agreement<small>How personal data is processed</small></span><span>↗</span></a></div>
-      <h2>Delete workspace</h2><div class="card row"><span>Delete Demo<small>This option is unavailable in the preview.</small></span><button type="button" class="button" disabled>Delete workspace</button></div>
-    </section>
-    <section data-settings-section="members" hidden><div class="heading"><div><h1>Members</h1><p>Workspace settings.</p></div></div><div data-panel="members"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section><section data-settings-section="service-accounts" hidden><div class="heading"><div><h1>Service accounts</h1><p>Workspace settings.</p></div></div><div data-panel="service-accounts"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section><section data-settings-section="billing" hidden><div class="heading"><div><h1>Billing</h1><p>Workspace settings.</p></div></div><div data-panel="billing"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section><section data-settings-section="security" hidden><div class="heading"><div><h1>Security</h1><p>Workspace settings.</p></div></div><div data-panel="security"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section><section data-settings-section="privacy" hidden><div class="heading"><div><h1>Privacy</h1><p>Workspace settings.</p></div></div><div data-panel="privacy"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section><section data-settings-section="speed-test" hidden><div class="heading"><div><h1>Speed test</h1><p>Workspace settings.</p></div></div><div data-panel="speed-test"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section><section data-settings-section="account" hidden><div class="heading"><div><h1>Account</h1><p>Workspace settings.</p></div></div><div data-panel="account"><div data-example><div class="card empty"><div><strong>Demo workspace</strong><p>Actual settings are managed by your Nagiport account.</p></div></div></div></div></section>
-  </div>
-</div></main>
-  </div>
-  <dialog id="console-dialog" aria-labelledby="dialog-title">
-    <form method="dialog"><button class="button icon close" aria-label="Close">×</button></form>
-    <h2 id="dialog-title"></h2>
-    <div id="dialog-body"></div>
-  </dialog>
-</body>
+<body><a href="../login/">Nagiportのログイン案内を開く</a></body>
 </html>
