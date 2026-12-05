@@ -1,0 +1,8 @@
+.term{background:#0b0b0d;border:1px solid #29292d;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #232326;background:#121214}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#333338;display:block}
+.term-bar span{margin-left:8px;color:#a0a0a5;font-size:12px;letter-spacing:.08em}
+.term-body{margin:0;padding:20px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;color:#e8e8ea;white-space:pre}
+.t-cmd{color:#7dd3fc;font-weight:700}
+.t-str{color:#a5d6a7}
+.t-dim{color:#8e8e93}
