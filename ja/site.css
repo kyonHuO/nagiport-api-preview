@@ -256,3 +256,15 @@ a.card:hover, .card:target { border-color: var(--accent); }
 @media (max-width: 23rem) {
   .plan { padding-inline: .65rem; }
 }
+
+/* Rollover highlight (2026-12-06) */
+.rollover { padding-block: 2.4rem 0; }
+.rollover-band { display: flex; align-items: center; gap: 1rem; margin: 0; padding: 1.15rem 1.5rem; border: 1px solid var(--line-bright); border-radius: 1rem; background: linear-gradient(180deg, var(--panel-bright), var(--panel)); box-shadow: 0 18px 44px -22px rgba(244, 244, 245, .35); color: var(--muted); font-size: .98rem; }
+.rollover-band strong { color: var(--text); font-size: 1.14rem; letter-spacing: .01em; }
+.rollover-badge { flex: 0 0 auto; display: inline-grid; place-items: center; padding: .5rem .85rem; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 800; font-size: .85rem; letter-spacing: .06em; white-space: nowrap; }
+.rollover-lead { color: var(--text) !important; font-size: 1.06rem; font-weight: 650; border-left: 3px solid var(--accent); padding-left: 1rem; }
+#rollover .section-head { padding: 1.5rem 1.7rem; border: 1px solid var(--line-bright); border-radius: 1rem; background: linear-gradient(180deg, var(--panel-bright), var(--panel)); box-shadow: 0 18px 44px -22px rgba(244, 244, 245, .3); }
+#rollover .section-head p { color: var(--text); }
+@media (max-width: 37rem) {
+  .rollover-band { flex-direction: column; align-items: flex-start; gap: .7rem; }
+}
