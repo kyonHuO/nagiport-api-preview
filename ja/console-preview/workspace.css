@@ -150,6 +150,10 @@ dialog input[type="search"] { width: 100%; }
 .login-page { display: grid; place-items: center; min-height: 100dvh; padding: 24px; }
 .login-card { display: grid; justify-items: start; gap: 16px; width: min(100%, 420px); padding: 32px; }
 .login-card h1 { font-size: 22px; }
+.login-social { display: grid; gap: 10px; width: 100%; }
+.login-social .button { width: 100%; min-height: 38px; font-size: 14px; }
+.login-divider { display: flex; align-items: center; gap: 12px; width: 100%; color: var(--muted); font-size: 12px; }
+.login-divider::before, .login-divider::after { content: ""; flex: 1; border-top: 1px solid #383838; }
 @media (max-width: 840px) {
   .split, .edge.split, .settings { grid-template-columns: 1fr; gap: 28px; }
   .settings-nav { grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); }
