@@ -11,7 +11,7 @@ document.querySelectorAll("[data-plan-picker]").forEach((picker) => {
         other.setAttribute("aria-pressed", String(selected));
         other.closest(".np-plan-card").classList.toggle("is-selected", selected);
       }
-      status.textContent = `選択中：${button.dataset.name}（月額${button.dataset.yen}円・税込）。この選択で申込み・決済は行われません。`;
+      status.textContent = `選択中：${button.dataset.name}（月額${button.dataset.yen}円・税込）。申込みはコンソール（app.nagiport.com）から行えます。`;
     });
     button.hidden = false;
   }
