@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="ja" href="https://nagiport.com/ja/pricing/">
   <link rel="alternate" hreflang="en-US" href="https://nagiport.com/openrouter-pages/pricing.html">
   <link rel="stylesheet" href="../site.css?v=rollover-20261206">
-  <link rel="stylesheet" href="./plan-picker-v1.css"><script src="./plan-picker-v1.js" defer></script>
+  <link rel="stylesheet" href="./plan-picker-v1.css">
   <link rel="stylesheet" href="../header-login.css">
 </head>
 <body>
@@ -32,9 +32,9 @@
   <main id="main" tabindex="-1">
     <div class="wrap intro"><h1>料金プラン</h1><p>月額プランは3種類です。どのプランでも、使えるモデルとトークン単価は共通です。</p></div>
     <section class="wrap section" aria-labelledby="plans">
-      <div class="section-head"><h2 id="plans">月額プラン</h2><p class="rollover-lead">今月使いきれなかった分は、翌月へ持ち越せます。持ち越した分から先に消費されるので、使わなかった分がそのまま消えることはありません。利用枠を使い切ると停止し、追加請求はありません。</p></div>
+      <div class="section-head"><h2 id="plans">月額プラン</h2><p class="rollover-lead">使いきれなかった分は翌月へ持ち越せます（持ち越し分から先に消費され、翌々月へは持ち越せません）。利用枠を使い切ると停止し、追加請求はありません。</p></div>
       <div class="np-plan-picker" data-plan-picker>
-  <p class="np-plan-help" id="plan-preview-help">プランを選んで内容を比べられます。申込みと決済は<a href="https://app.nagiport.com">コンソール</a>から行えます。</p>
+  <p class="np-plan-help" id="plan-preview-help">プランごとの「このプランで申し込む」から、コンソールでそのまま申込みと決済に進めます。</p>
   <p class="np-plan-swipe" id="plan-preview-swipe">左右にスワイプして3プランを比較</p>
   <div class="np-plan-deck" role="group" aria-label="3つの料金プラン" aria-describedby="plan-preview-help" tabindex="0">
     <article class="np-plan-card" aria-labelledby="plan-starter">
@@ -48,7 +48,7 @@
         <li><span aria-hidden="true">✓</span>使いきれなかった分は翌月も使えます</li>
         <li><span aria-hidden="true">✓</span>上限を超えた追加請求なし</li>
       </ul>
-      <button class="np-plan-button" type="button" data-plan-option data-name="スターター" data-yen="3,000" aria-label="スターターのプランを選択" aria-pressed="false" aria-describedby="plan-preview-help" hidden>プランを選択</button>
+      <a class="np-plan-button" href="https://app.nagiport.com/account/billing?plan=3000" aria-label="スターター（月額3,000円・税込）を申し込む">このプランで申し込む</a>
     </article>
     <article class="np-plan-card np-plan-featured" aria-labelledby="plan-standard">
       <h3 id="plan-standard">スタンダード</h3>
@@ -61,7 +61,7 @@
         <li><span aria-hidden="true">✓</span>使いきれなかった分は翌月も使えます</li>
         <li><span aria-hidden="true">✓</span>上限を超えた追加請求なし</li>
       </ul>
-      <button class="np-plan-button" type="button" data-plan-option data-name="スタンダード" data-yen="6,000" aria-label="スタンダードのプランを選択" aria-pressed="false" aria-describedby="plan-preview-help" hidden>プランを選択</button>
+      <a class="np-plan-button" href="https://app.nagiport.com/account/billing?plan=6000" aria-label="スタンダード（月額6,000円・税込）を申し込む">このプランで申し込む</a>
     </article>
     <article class="np-plan-card" aria-labelledby="plan-pro">
       <h3 id="plan-pro">プロ</h3>
@@ -74,10 +74,9 @@
         <li><span aria-hidden="true">✓</span>使いきれなかった分は翌月も使えます</li>
         <li><span aria-hidden="true">✓</span>上限を超えた追加請求なし</li>
       </ul>
-      <button class="np-plan-button" type="button" data-plan-option data-name="プロ" data-yen="9,000" aria-label="プロのプランを選択" aria-pressed="false" aria-describedby="plan-preview-help" hidden>プランを選択</button>
+      <a class="np-plan-button" href="https://app.nagiport.com/account/billing?plan=9000" aria-label="プロ（月額9,000円・税込）を申し込む">このプランで申し込む</a>
     </article>
   </div>
-  <p class="np-plan-selection" role="status" aria-live="polite"><span data-plan-status></span></p>
 </div>
       <p class="note">月額は税込です。月額の米ドル表記は1ドル＝160円で換算した参考額です。</p>
     </section>
@@ -87,7 +86,7 @@
         <p>毎月の利用枠は、スターター3,000円分、スタンダード6,000円分、プロ9,000円分です。すべてのプランで4モデルと同じトークン単価を利用できます。</p>
         <ul class="conditions">
           <li>入力・キャッシュ入力・出力ごとの単価で利用枠を差し引きます。利用枠を使い切ると新しいAPIリクエストは停止し、自動で追加請求されません。</li>
-          <li>契約を更新すると、その月に使わなかった分が翌月に持ち越せます。持ち越した分から先に使われ、翌々月までは持ち越せません。</li>
+          <li>使いきれなかった分は翌月へ持ち越せます（持ち越し分から先に消費され、翌々月へは持ち越せません）。</li>
           <li>プランをダウングレードしても、持ち越した分はそのまま使えます。解約した場合は、契約期間が終わると使えなくなります。</li>
           <li>決済が確認できてから使えます。更新の支払いが失敗したままになると新規利用は止まりますが、残っていた枠は消えません。支払いをし直すか再契約すれば、また使えるようになります。</li>
         </ul>
@@ -108,7 +107,7 @@
       <div class="actions"><a class="button" href="../guide/">利用案内を読む</a></div>
     </section>
     <section class="wrap section" id="rollover" aria-labelledby="rollover-head">
-      <div class="section-head"><h2 id="rollover-head">未使用の利用枠は繰り越せますか？</h2><p>契約を更新すると、その月に使わなかった分を翌月も使えます。持ち越した分から先に消費され、翌々月までは持ち越せません。</p></div>
+      <div class="section-head"><h2 id="rollover-head">未使用の利用枠は繰り越せますか？</h2><p>使いきれなかった分は翌月へ持ち越せます（持ち越し分から先に消費され、翌々月へは持ち越せません）。</p></div>
     </section>
   </main>
   <footer class="site-footer">

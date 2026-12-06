@@ -17,7 +17,7 @@
 .np-plan-features { margin:1rem 0 1.25rem; padding:0; display:grid; gap:.8rem; list-style:none; font-size:.92rem; line-height:1.4; color:#c1c1c7; }
 .np-plan-features li { display:grid; grid-template-columns:1em 1fr; gap:.5rem; align-items:baseline; }
 .np-plan-features li span { color:#dddde1; }
-.np-plan-button { display:block; margin-top:auto; padding:.75rem .6rem; min-height:48px; width:100%; border:1px solid transparent; border-radius:.65rem; background:#2a2a2f; color:#f4f4f5; font:inherit; font-weight:600; text-align:center; cursor:pointer; }
+.np-plan-button { display:block; margin-top:auto; padding:.75rem .6rem; min-height:48px; width:100%; border:1px solid transparent; border-radius:.65rem; background:#2a2a2f; color:#f4f4f5; font:inherit; font-weight:600; text-align:center; text-decoration:none; cursor:pointer; box-sizing:border-box; }
 .np-plan-button[hidden] { display:none; }
 .np-plan-featured .np-plan-button,.np-plan-button[aria-pressed="true"] { background:#f4f4f5; color:#151518; }
 .np-plan-picker[data-has-selection] .np-plan-featured .np-plan-button[aria-pressed="false"] { background:#2a2a2f; color:#f4f4f5; }
