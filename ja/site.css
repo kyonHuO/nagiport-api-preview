@@ -290,5 +290,5 @@ a.card:hover, .card:target { border-color: var(--accent); }
 }
 img.mark { object-fit: cover; background: none; }
 
-.units th.has-ribbon { position: relative; overflow: hidden; padding-left: 2rem; }
-.corner-ribbon { position: absolute; top: .95rem; left: -2.35rem; width: 6.8rem; padding: .16rem 0; background: linear-gradient(180deg, #e8382a, #c81e12); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-align: center; transform: rotate(-45deg); box-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; }
+.units th.has-ribbon { position: relative; overflow: hidden; padding-left: 2.7rem; }
+.corner-ribbon { position: absolute; top: .75rem; left: -2.7rem; width: 6.8rem; padding: .16rem 0; background: linear-gradient(180deg, #e8382a, #c81e12); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-align: center; transform: rotate(-45deg); box-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; }
