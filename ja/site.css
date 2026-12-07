@@ -288,3 +288,4 @@ a.card:hover, .card:target { border-color: var(--accent); }
   .legal-table th { border-bottom: none; padding-bottom: .2rem; }
   .legal-table td { padding-top: .2rem; }
 }
+img.mark { object-fit: cover; background: none; }
