@@ -289,3 +289,5 @@ a.card:hover, .card:target { border-color: var(--accent); }
   .legal-table td { padding-top: .2rem; }
 }
 img.mark { object-fit: cover; background: none; }
+
+.new-badge { display: inline-block; margin-left: .45rem; padding: .14rem .5rem; background: #d92b1f; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .08em; border-radius: .2rem; vertical-align: .18em; transform: rotate(-3deg); clip-path: polygon(0 0, 100% 0, calc(100% - .3rem) 100%, 0 100%); padding-right: .8rem; }
