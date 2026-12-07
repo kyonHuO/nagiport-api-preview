@@ -290,4 +290,5 @@ a.card:hover, .card:target { border-color: var(--accent); }
 }
 img.mark { object-fit: cover; background: none; }
 
-.new-badge { display: inline-block; margin-left: .45rem; padding: .14rem .5rem; background: #d92b1f; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .08em; border-radius: .2rem; vertical-align: .18em; transform: rotate(-3deg); clip-path: polygon(0 0, 100% 0, calc(100% - .3rem) 100%, 0 100%); padding-right: .8rem; }
+.units th.has-burst { position: relative; }
+.new-burst { position: absolute; top: -1.05rem; left: -.55rem; width: 3.9rem; height: 3.9rem; display: grid; place-items: center; background: #ffd400; clip-path: polygon(100% 50%, 87.5% 59.8%, 93.3% 75%, 79.4% 79.4%, 75% 93.3%, 59.8% 87.5%, 50% 100%, 40.2% 87.5%, 25% 93.3%, 20.6% 79.4%, 6.7% 75%, 12.5% 59.8%, 0% 50%, 12.5% 40.2%, 6.7% 25%, 20.6% 20.6%, 25% 6.7%, 40.2% 12.5%, 50% 0%, 59.8% 12.5%, 75% 6.7%, 79.4% 20.6%, 93.3% 25%, 87.5% 40.2%); transform: rotate(-12deg); z-index: 2; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); font-size: 1.02rem; font-weight: 900; font-style: italic; letter-spacing: .02em; color: #ff1500; -webkit-text-stroke: .7px #fff; text-shadow: 0 1px 0 #fff, 0 0 6px rgba(255,21,0,.45); }
