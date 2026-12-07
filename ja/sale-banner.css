@@ -83,6 +83,11 @@
 }
 .sale-banner-badge .b1 { font-size: 20px; }
 .sale-banner-badge .b2 { font-size: 28px; }
+/* Struck "first 100" line on the badge (extension framing, 2026-12-07):
+   smaller so the full struck phrase fits the starburst. */
+.sale-banner-badge .b1.strike { font-size: 16px; }
+.sale-banner-badge .b2.ext { font-size: 20px; }
+.sale-banner-tiers s { text-decoration-thickness: 2px; }
 @media (max-width: 760px) {
   .sale-banner-inner {
     flex-direction: column;
