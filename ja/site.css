@@ -299,3 +299,6 @@ img.mark { object-fit: cover; background: none; }
 .plan-apply { display: inline-block; margin-top: 1.15rem; }
 .has-ribbon-card { position: relative; overflow: hidden; }
 .free-badge { display: inline-block; margin-left: .5rem; padding: .12rem .55rem; border: 1px solid #2f7d4f; border-radius: 999px; color: #7ee2a8; font-size: .72rem; font-weight: 700; vertical-align: .3em; }
+
+.code-block { background: #101014; border: 1px solid var(--line); border-radius: .7rem; padding: 1rem 1.1rem; overflow-x: auto; font-size: .85rem; line-height: 1.65; }
+.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }

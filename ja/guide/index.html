@@ -7,9 +7,20 @@
   <meta name="theme-color" content="#101012">
   <title>利用案内｜Nagiport API</title>
   <link rel="canonical" href="https://nagiport.com/ja/guide/">
-  <link rel="stylesheet" href="../site.css?v=en-style-20261206">
+  <link rel="stylesheet" href="../site.css?v=20261211-guide">
   <link rel="stylesheet" href="../header-login.css">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nagiport">
+  <meta property="og:title" content="利用案内｜Nagiport API">
+  <meta property="og:description" content="モデルや料金の確認方法と、登録からAPI利用までの流れをご案内します。">
+  <meta property="og:url" content="https://nagiport.com/ja/guide/">
+  <meta property="og:image" content="https://nagiport.com/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="利用案内｜Nagiport API">
+  <meta name="twitter:description" content="モデルや料金の確認方法と、登録からAPI利用までの流れをご案内します。">
+  <meta name="twitter:image" content="https://nagiport.com/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "利用案内｜Nagiport API", "description": "モデルや料金の確認方法と、登録からAPI利用までの流れをご案内します。", "url": "https://nagiport.com/ja/guide/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "Nagiport", "url": "https://nagiport.com/"}}</script>
+</head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
@@ -23,7 +34,7 @@
       </nav>
       <div class="header-actions">
         <a class="language" href="../../" lang="en" hreflang="en-US">English home</a>
-        <a class="header-login" href="../console-preview/login/" aria-label="ログイン案内"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1.25A4.75 4.75 0 0 1 9.75 14h4.5A4.75 4.75 0 0 1 19 18.75V20"/></svg><span>ログイン案内</span></a>
+        <a class="header-login" href="../console-preview/login/" aria-label="ログイン"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1.25A4.75 4.75 0 0 1 9.75 14h4.5A4.75 4.75 0 0 1 19 18.75V20"/></svg><span>ログイン</span></a>
       </div>
     </div>
   </header>
@@ -33,6 +44,21 @@
       <div class="guide">
         <section><h2>プランを確認する</h2><p><a href="../pricing/">料金ページ</a>では月額の利用枠とモデル別の単価を確認できます。</p></section>
         <section><h2>申し込み・API利用</h2><p><a href="https://app.nagiport.com">コンソール</a>でアカウントを登録すると、APIキーの発行、プランの申込みと決済、追加クレジットの購入ができます。登録後はすぐにAPIへリクエストを送れます。</p></section>
+        <section><h2>使い方</h2>
+<ol>
+<li><a href="https://app.nagiport.com">コンソール</a>で無料登録します（メールアドレス、Google、GitHubのいずれか）。</li>
+<li>コンソールの「APIキー」でAPIキーを発行します。</li>
+<li>お使いのクライアントやSDKに、ベースURLとAPIキーを設定します。ベースURLは <code>https://api.nagiport.com/v1</code> で、OpenAI互換です。OpenAIのSDKや対応クライアントは、ベースURLとキーを差し替えるだけで使えます。</li>
+<li>モデル名を指定してリクエストを送ります。使えるモデルは<a href="../models/">モデルページ</a>にあります。無料モデルは登録だけで使えます。</li>
+</ol>
+<pre class="code-block"><code>curl https://api.nagiport.com/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nagiport/kimi-k3.1-pro",
+    "messages": [{"role": "user", "content": "こんにちは"}]
+  }'</code></pre>
+</section>
         <section><h2>月の利用枠を使い切ったとき</h2><p>月の利用枠を使い切ると、APIの利用はその時点で止まります。枠を超えた分の追加請求はありません。掲載価格はすべて税込です。</p></section>
       </div>
     </div>
