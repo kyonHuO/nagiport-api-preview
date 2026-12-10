@@ -292,3 +292,10 @@ img.mark { object-fit: cover; background: none; }
 
 .units th.has-ribbon { position: relative; overflow: hidden; padding-left: 2.7rem; }
 .corner-ribbon { position: absolute; top: .75rem; left: -2.7rem; width: 6.8rem; padding: .16rem 0; background: linear-gradient(180deg, #e8382a, #c81e12); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-align: center; transform: rotate(-45deg); box-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; }
+
+.plan-price { margin: .9rem 0 0; display: flex; align-items: baseline; gap: .55rem; }
+.plan-price strong { font-size: 1.65rem; font-weight: 800; }
+.plan-price span { color: var(--muted); font-size: .85rem; }
+.plan-apply { display: inline-block; margin-top: 1.15rem; }
+.has-ribbon-card { position: relative; overflow: hidden; }
+.free-badge { display: inline-block; margin-left: .5rem; padding: .12rem .55rem; border: 1px solid #2f7d4f; border-radius: 999px; color: #7ee2a8; font-size: .72rem; font-weight: 700; vertical-align: .3em; }

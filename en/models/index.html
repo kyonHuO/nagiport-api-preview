@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet port where AI gathers. See Nagiport's monthly plans.">
+  <meta name="theme-color" content="#101012">
+  <title>Models | Nagiport API</title>
+  <link rel="canonical" href="https://nagiport.com/en/">
+  <link rel="alternate" hreflang="ja" href="https://nagiport.com/ja/">
+  <link rel="alternate" hreflang="en-US" href="https://nagiport.com/en/">
+  <link rel="stylesheet" href="../ja/site.css?v=rollover-20261206">
+  <link rel="stylesheet" href="../ja/header-login.css">
+  <link rel="stylesheet" href="./hero-c.css">
+  <link rel="stylesheet" href="../ja/sale-banner.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><img class="mark" src="/favicon-192.png" alt="" aria-hidden="true">Nagiport</a>
+      <nav class="site-nav" aria-label="Main menu">
+        <a href="../">Home</a>
+<a href="./" aria-current="page">Models</a>
+<a href="../openrouter-pages/pricing.html">Pricing</a>
+<a href="../ja/guide/">Guide</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language" href="../ja/models/" lang="ja" hreflang="ja">日本語</a>
+        <a class="header-login" href="./console-preview/login/" aria-label="Sign-in information"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1.25A4.75 4.75 0 0 1 9.75 14h4.5A4.75 4.75 0 0 1 19 18.75V20"/></svg><span>Sign in</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap intro"><h1>Models</h1><p>Every model you can use, with input and output rates in USD per 1M tokens (converted at $1 = ¥160, for reference). Your allowance is actually deducted at the JPY rates on the <a href="../openrouter-pages/pricing.html">pricing page</a>, where cache-input rates are also listed.</p></div>
+    <section class="wrap section">
+      <div class="grid">
+<article class="card "><div class="model-heading"><span class="model-letter" aria-hidden="true">Q</span><div><h3>Qwen4 35B-A3B Uncensored<span class="free-badge">Free</span></h3><code>qwen4-35b-a3b-uncensored-free</code></div></div><p>An open-weight sparse MoE model from Alibaba's Qwen team (35B total / 3B active parameters), suited to coding, tool-driven agents, and long-form knowledge work. Requests never deduct from your plan allowance.</p><ul class="plan-features"><li>Free with registration — no subscription required</li><li>Free plan: up to 1M tokens per day</li><li>Paid plans: unlimited use of the free model, with a priority lane and automatic fallback when the free lane is busy</li><li>OpenAI-compatible API</li></ul><dl class="rates"><div><dt>Input</dt><dd>$0</dd></div><div><dt>Output</dt><dd>$0</dd></div></dl><p class="note">This is an abliterated open-weight model.</p></article>
+<article class="card has-ribbon-card"><span class="corner-ribbon" aria-hidden="true">NEW</span><div class="model-heading"><span class="model-letter" aria-hidden="true">Q</span><div><h3>Qwen4 35B-A3B Uncensored</h3><code>qwen/qwen4-35b-a3b-uncensored</code></div></div><p>The same model on a paid lane (via Inferway), billed against your plan allowance. No daily cap from the free lane; it is also the fallback destination when the free lane is busy.</p><dl class="rates"><div><dt>Input</dt><dd>$0.13</dd></div><div><dt>Output</dt><dd>$0.75</dd></div></dl></article>
+<article class="card "><div class="model-heading"><span class="model-letter" aria-hidden="true">D</span><div><h3>DeepSeek V4.1 Flash 1017 Fast</h3><code>nagiport/deepseek-v4.1-flash-1017</code></div></div><p>A fast, low-cost general-purpose model, well suited to everyday writing, code, and high-volume input processing.</p><dl class="rates"><div><dt>Input</dt><dd>$0.025</dd></div><div><dt>Output</dt><dd>$0.19</dd></div></dl></article>
+<article class="card "><div class="model-heading"><span class="model-letter" aria-hidden="true">K</span><div><h3>Kimi K3.1 Pro</h3><code>nagiport/kimi-k3.1-pro</code></div></div><p>Moonshot's flagship model, suited to long-document reading and reasoning.</p><dl class="rates"><div><dt>Input</dt><dd>$0.88</dd></div><div><dt>Output</dt><dd>$5.94</dd></div></dl></article>
+<article class="card "><div class="model-heading"><span class="model-letter" aria-hidden="true">Q</span><div><h3>Qwen3.8 27B Abliterated</h3><code>nagiport/qwen3.8-27b-abliterated</code></div></div><p>A 27B Qwen-family model, in an abliterated variant.</p><dl class="rates"><div><dt>Input</dt><dd>$1.25</dd></div><div><dt>Output</dt><dd>$5.63</dd></div></dl></article>
+<article class="card "><div class="model-heading"><span class="model-letter" aria-hidden="true">G</span><div><h3>GLM 5.3 Flash Abliterated</h3><code>nagiport/glm-5.3-flash-abliterated</code></div></div><p>A fast Flash-tier model, in an abliterated variant.</p><dl class="rates"><div><dt>Input</dt><dd>$0.31</dd></div><div><dt>Output</dt><dd>$1.25</dd></div></dl></article>
+      </div>
+      <div class="actions"><a class="button" href="../openrouter-pages/pricing.html">See plans and pricing</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <small>© 2026 Nagiport</small>
+      <nav class="footer-nav" aria-label="Footer menu">
+        <a href="../">Home</a>
+<a href="./" aria-current="page">Models</a>
+<a href="../openrouter-pages/pricing.html">Pricing</a>
+<a href="../ja/guide/">Guide</a>
+        <a href="../openrouter-pages/terms.html">Terms</a>
+        <a href="../openrouter-pages/privacy.html">Data handling</a>
+      </nav>
+      <a class="language" href="../ja/models/" lang="ja" hreflang="ja">日本語</a>
+    </div>
+  </footer>
+</body>
+</html>
