@@ -13,7 +13,7 @@
 .np-plan-price small { color:inherit; font-size:.8rem; white-space:nowrap; }
 .np-plan-picker .np-plan-allowance { margin-top:1.1rem; border-top:1px solid #34343a; padding-top:1rem; display:grid; gap:.25rem; }
 .np-plan-allowance span { color:#b5b5bb; font-size:.875rem; }
-.np-plan-allowance strong { font-size:clamp(1.3rem,2.7vw,2rem); color:#f4f4f5; letter-spacing:-.025em; line-height:1.28; }
+.np-plan-allowance strong { font-size:1.1rem; color:#f4f4f5; letter-spacing:-.025em; line-height:1.28; }
 .np-plan-features { margin:1rem 0 1.25rem; padding:0; display:grid; gap:.8rem; list-style:none; font-size:.92rem; line-height:1.4; color:#c1c1c7; }
 .np-plan-features li { display:grid; grid-template-columns:1em 1fr; gap:.5rem; align-items:baseline; }
 .np-plan-features li span { color:#dddde1; }
@@ -32,6 +32,6 @@
 }
 .np-plan-picker .np-plan-value { margin-top:1rem; border:1px solid #55555f; border-radius:.75rem; padding:.85rem .9rem; display:grid; gap:.3rem; background:#202025; }
 .np-plan-value span { color:#b5b5bb; font-size:.8rem; }
-.np-plan-value strong { font-size:clamp(1.35rem,2.8vw,2rem); color:#f4f4f5; letter-spacing:-.025em; line-height:1.25; }
-.np-plan-value small { color:#c1c1c7; font-size:.82rem; line-height:1.55; }
+.np-plan-value strong { font-size:clamp(1.9rem,3.6vw,2.6rem); color:#f4f4f5; letter-spacing:-.03em; line-height:1.2; white-space:nowrap; }
+.np-plan-value small { color:#c1c1c7; font-size:.82rem; line-height:1.55; white-space:nowrap; }
 .np-plan-value em { font-style:normal; color:#f4f4f5; font-weight:700; }
