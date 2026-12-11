@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://nagiport.com/en/">
   <link rel="alternate" hreflang="ja" href="https://nagiport.com/ja/">
   <link rel="alternate" hreflang="en-US" href="https://nagiport.com/en/">
-  <link rel="stylesheet" href="../ja/site.css?v=rollover-20261206">
+  <link rel="stylesheet" href="../ja/site.css?v=20261211-chat">
   <link rel="stylesheet" href="../ja/header-login.css">
   <link rel="stylesheet" href="./hero-c.css">
   <link rel="stylesheet" href="../ja/sale-banner.css">
@@ -134,6 +134,27 @@
         <div class="actions"><a class="button" href="../ja/pricing/">See pricing and per-model rates</a></div>
       </div>
     </section>
+    <section class="section" id="chat">
+      <div class="wrap">
+        <div class="section-head"><h2>Try the chat</h2><p>No API key needed — talk to the models right from your browser. Chat usage is metered and billed exactly like API usage, and appears in your activity history.</p></div>
+        <div class="chat-widget" id="np-chat">
+          <div class="chat-messages" id="np-chat-messages">
+            <p class="chat-hint">Pick a model and send a message.</p>
+          </div>
+          <div class="chat-gate" id="np-chat-gate" hidden>
+            <p class="chat-gate-text">Please log in to use the chat.</p>
+            <a class="button primary" href="https://app.nagiport.com/auth/sign-in">Log in</a>
+          </div>
+          <form class="chat-form" id="np-chat-form">
+            <label class="chat-model"><span>Model</span><select id="np-chat-model" disabled></select></label>
+            <div class="chat-input-row">
+              <textarea id="np-chat-input" rows="2" placeholder="Type a message" disabled></textarea>
+              <button class="button primary" id="np-chat-send" type="submit" disabled>Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
@@ -149,5 +170,6 @@
       <a class="language" href="../ja/" lang="ja" hreflang="ja">日本語</a>
     </div>
   </footer>
+  <script src="../chat-widget.js?v=20261211" defer></script>
 </body>
 </html>

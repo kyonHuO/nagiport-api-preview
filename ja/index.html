@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://nagiport.com/ja/">
   <link rel="alternate" hreflang="ja" href="https://nagiport.com/ja/">
   <link rel="alternate" hreflang="en-US" href="https://nagiport.com/en/">
-  <link rel="stylesheet" href="./site.css?v=rollover-20261206">
+  <link rel="stylesheet" href="./site.css?v=20261211-chat">
   <link rel="stylesheet" href="./header-login.css">
   <link rel="stylesheet" href="./hero-term.css">
   <link rel="stylesheet" href="./sale-banner.css">
@@ -135,6 +135,27 @@
         <div class="actions"><a class="button" href="pricing/">料金とモデル別単価を見る</a></div>
       </div>
     </section>
+    <section class="section" id="chat">
+      <div class="wrap">
+        <div class="section-head"><h2>チャットで試す</h2><p>APIキーを使わなくても、ブラウザからそのままモデルと会話できます。利用分はAPIと同じ利用枠・料金で計算され、利用履歴に残ります。</p></div>
+        <div class="chat-widget" id="np-chat">
+          <div class="chat-messages" id="np-chat-messages">
+            <p class="chat-hint">モデルを選んで、メッセージを送ってみてください。</p>
+          </div>
+          <div class="chat-gate" id="np-chat-gate" hidden>
+            <p class="chat-gate-text">チャットを使うにはログインしてください。</p>
+            <a class="button primary" href="https://app.nagiport.com/auth/sign-in">ログイン</a>
+          </div>
+          <form class="chat-form" id="np-chat-form">
+            <label class="chat-model"><span>モデル</span><select id="np-chat-model" disabled></select></label>
+            <div class="chat-input-row">
+              <textarea id="np-chat-input" rows="2" placeholder="メッセージを入力" disabled></textarea>
+              <button class="button primary" id="np-chat-send" type="submit" disabled>送信</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
@@ -151,5 +172,6 @@
       <a class="language" href="../en/" lang="en" hreflang="en-US">English</a>
     </div>
   </footer>
+  <script src="../chat-widget.js?v=20261211" defer></script>
 </body>
 </html>

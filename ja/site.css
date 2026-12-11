@@ -302,3 +302,22 @@ img.mark { object-fit: cover; background: none; }
 
 .code-block { background: #101014; border: 1px solid var(--line); border-radius: .7rem; padding: 1rem 1.1rem; overflow-x: auto; font-size: .85rem; line-height: 1.65; }
 .code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Home-page chat widget (chat-widget.js). The gate covers the panel for
+   visitors who are not logged in; the form stays disabled underneath. */
+.chat-widget { position: relative; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); overflow: hidden; }
+.chat-messages { display: flex; flex-direction: column; gap: .75rem; min-height: 15rem; max-height: 26rem; overflow-y: auto; padding: 1.1rem; }
+.chat-hint { margin: 0; color: var(--muted); }
+.chat-gate { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; align-content: center; gap: 1rem; padding: 1.5rem; text-align: center; background: rgba(16, 16, 18, .82); }
+.chat-gate[hidden] { display: none; }
+.chat-gate-text { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.chat-form { display: flex; flex-direction: column; gap: .7rem; border-top: 1px solid var(--line); padding: .9rem 1.1rem 1.1rem; }
+.chat-model { display: flex; align-items: center; gap: .6rem; font-size: .9rem; color: var(--muted); }
+.chat-model select { background: var(--panel-bright); color: var(--text); border: 1px solid var(--line-bright); border-radius: .5rem; padding: .45rem .6rem; font: inherit; }
+.chat-input-row { display: flex; gap: .7rem; align-items: flex-end; }
+.chat-input-row textarea { flex: 1; background: var(--panel-bright); color: var(--text); border: 1px solid var(--line-bright); border-radius: .6rem; padding: .6rem .8rem; font: inherit; line-height: 1.6; resize: vertical; }
+.chat-input-row textarea:disabled, .chat-model select:disabled { opacity: .55; }
+.np-msg { max-width: 85%; padding: .65rem .9rem; border-radius: .8rem; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+.np-msg-user { align-self: flex-end; background: var(--panel-bright); border: 1px solid var(--line-bright); }
+.np-msg-assistant { align-self: flex-start; background: rgba(244, 244, 245, .04); border: 1px solid var(--line); }
+.np-msg-error { color: #f87171; }
