@@ -1,4 +1,4 @@
-// Nagiport home-page chat widget.
+// Nagiport chat page widget.
 //
 // Talks to the console chat API on app.nagiport.com with the visitor's
 // own session cookie (same-site, so the cookie is sent cross-origin with
@@ -9,6 +9,12 @@
 // Product rule: the chat is usable only when logged in. Anonymous
 // visitors (token request answers 401) get a "please log in" gate over
 // the panel instead of a working chat.
+//
+// Assistant replies are rendered as Markdown (emphasis, tables, code,
+// lists — the same subset as the console chat). Model reasoning
+// (<think> blocks and reasoning_content deltas) is folded into a
+// collapsible "reasoning" section that auto-collapses when the reply
+// completes.
 (function () {
   "use strict";
   var API = "https://app.nagiport.com";
@@ -18,11 +24,13 @@
   var S = lang === "en" ? {
     errorGeneric: "Something went wrong. Please try again.",
     errorQuota: "Your plan quota or credit is not enough for this model. Please check your plan in the console.",
-    errorLogin: "Your session has expired. Please log in again."
+    errorLogin: "Your session has expired. Please log in again.",
+    think: "Reasoning"
   } : {
     errorGeneric: "エラーが発生しました。もう一度お試しください。",
     errorQuota: "このモデルを使う利用枠・クレジットが足りません。コンソールでプランをご確認ください。",
-    errorLogin: "ログインの有効期限が切れています。もう一度ログインしてください。"
+    errorLogin: "ログインの有効期限が切れています。もう一度ログインしてください。",
+    think: "推論"
   };
 
   var messagesEl = document.getElementById("np-chat-messages");
@@ -35,6 +43,204 @@
   var conversationId = null;
   var streaming = false;
 
+  // ------------------------------------------------------------------
+  // Markdown rendering (escape-first; same subset as the console chat)
+  // ------------------------------------------------------------------
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderInline(escaped) {
+    var held = [];
+    function hold(html) {
+      held.push(html);
+      return "\u0000" + (held.length - 1) + "\u0000";
+    }
+    var out = escaped.replace(/`([^`\n]+)`/g, function (_, code) {
+      return hold("<code>" + code + "</code>");
+    });
+    out = out.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, function (_, label, url) {
+      return hold('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>");
+    });
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[^*\w])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    out = out.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    out = out.replace(/\u0000(\d+)\u0000/g, function (_, index) {
+      return held[Number(index)];
+    });
+    return out;
+  }
+
+  function renderTable(lines, start) {
+    function cells(line) {
+      var trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+      return trimmed.split("|").map(function (cell) { return cell.trim(); });
+    }
+    var head = cells(lines[start]);
+    var rows = [];
+    var i = start + 2;
+    while (i < lines.length && lines[i].indexOf("|") >= 0 && lines[i].trim() !== "") {
+      rows.push(cells(lines[i]));
+      i += 1;
+    }
+    var html = "<table><thead><tr>";
+    head.forEach(function (cell) {
+      html += "<th>" + renderInline(escapeHtml(cell)) + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr>";
+      row.forEach(function (cell) {
+        html += "<td>" + renderInline(escapeHtml(cell)) + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table>";
+    return { html: html, next: i };
+  }
+
+  function renderMarkdown(source) {
+    var lines = String(source).split("\n");
+    var html = "";
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      var fence = /^```(\w*)\s*$/.exec(line);
+      if (fence) {
+        var code = [];
+        i += 1;
+        while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+          code.push(lines[i]);
+          i += 1;
+        }
+        i += 1;
+        html += "<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>";
+        continue;
+      }
+      if (line.trim() === "") { i += 1; continue; }
+      var heading = /^(#{1,6})\s+(.*)$/.exec(line);
+      if (heading) {
+        var level = Math.min(heading[1].length + 2, 6);
+        html += "<h" + level + ">" + renderInline(escapeHtml(heading[2])) + "</h" + level + ">";
+        i += 1;
+        continue;
+      }
+      if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) { html += "<hr>"; i += 1; continue; }
+      if (
+        line.indexOf("|") >= 0 &&
+        i + 1 < lines.length &&
+        /^\|?[\s:|-]+\|$/.test(lines[i + 1].trim()) &&
+        lines[i + 1].indexOf("-") >= 0
+      ) {
+        var table = renderTable(lines, i);
+        html += table.html;
+        i = table.next;
+        continue;
+      }
+      if (/^\s*>/.test(line)) {
+        var quote = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) {
+          quote.push(lines[i].replace(/^\s*>\s?/, ""));
+          i += 1;
+        }
+        html += "<blockquote>" + renderMarkdown(quote.join("\n")) + "</blockquote>";
+        continue;
+      }
+      if (/^\s*[-*+]\s+/.test(line)) {
+        var items = [];
+        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*[-*+]\s+/, ""));
+          i += 1;
+        }
+        html += "<ul>" + items.map(function (item) {
+          return "<li>" + renderInline(escapeHtml(item)) + "</li>";
+        }).join("") + "</ul>";
+        continue;
+      }
+      if (/^\s*\d+[.)]\s+/.test(line)) {
+        var ordered = [];
+        while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
+          ordered.push(lines[i].replace(/^\s*\d+[.)]\s+/, ""));
+          i += 1;
+        }
+        html += "<ol>" + ordered.map(function (item) {
+          return "<li>" + renderInline(escapeHtml(item)) + "</li>";
+        }).join("") + "</ol>";
+        continue;
+      }
+      var para = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() !== "" &&
+        !/^```/.test(lines[i]) &&
+        !/^#{1,6}\s/.test(lines[i]) &&
+        !/^\s*>/.test(lines[i]) &&
+        !/^\s*[-*+]\s+/.test(lines[i]) &&
+        !/^\s*\d+[.)]\s+/.test(lines[i])
+      ) {
+        para.push(lines[i]);
+        i += 1;
+      }
+      html += "<p>" + para.map(function (part) {
+        return renderInline(escapeHtml(part));
+      }).join("<br>") + "</p>";
+    }
+    return html;
+  }
+
+  // Split a reply into reasoning (<think>) and answer segments. An
+  // unclosed <think> (still streaming) runs to the end of the text.
+  function splitThink(text) {
+    var segments = [];
+    var rest = String(text);
+    for (;;) {
+      var open = rest.indexOf("<think>");
+      if (open < 0) {
+        if (rest) segments.push({ type: "text", text: rest });
+        break;
+      }
+      if (open > 0) segments.push({ type: "text", text: rest.slice(0, open) });
+      var close = rest.indexOf("</think>", open + 7);
+      if (close < 0) {
+        segments.push({ type: "think", text: rest.slice(open + 7) });
+        break;
+      }
+      segments.push({ type: "think", text: rest.slice(open + 7, close) });
+      rest = rest.slice(close + 8);
+    }
+    return segments;
+  }
+
+  function renderAssistant(bubble, final) {
+    var segments = splitThink(bubble.content);
+    if (bubble.reasoning) {
+      segments.unshift({ type: "think", text: bubble.reasoning });
+    }
+    var lastThink = -1;
+    segments.forEach(function (segment, index) {
+      if (segment.type === "think") lastThink = index;
+    });
+    var html = segments.map(function (segment, index) {
+      if (segment.type === "think") {
+        var openAttr = !final && index === lastThink ? " open" : "";
+        return (
+          '<details class="np-think"' + openAttr + "><summary>" + S.think + "</summary>" +
+          '<div class="np-think-body">' + escapeHtml(segment.text.trim()) + "</div></details>"
+        );
+      }
+      return renderMarkdown(segment.text);
+    }).join("");
+    bubble.el.innerHTML = html;
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  // ------------------------------------------------------------------
+  // Widget state
+  // ------------------------------------------------------------------
   function showGate() {
     gateEl.hidden = false;
     modelSelect.disabled = true;
@@ -110,14 +316,19 @@
     var item;
     try { item = JSON.parse(data); } catch (e) { return; }
     if (item && item.error) {
-      bubble.textContent = S.errorGeneric;
-      bubble.classList.add("np-msg-error");
+      bubble.failed = true;
       return;
     }
     var choices = item && item.choices;
-    if (choices && choices[0] && choices[0].delta && typeof choices[0].delta.content === "string") {
-      bubble.textContent += choices[0].delta.content;
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (!choices || !choices[0] || !choices[0].delta) return;
+    var delta = choices[0].delta;
+    if (typeof delta.reasoning_content === "string" && delta.reasoning_content) {
+      bubble.reasoning += delta.reasoning_content;
+      renderAssistant(bubble, false);
+    }
+    if (typeof delta.content === "string" && delta.content) {
+      bubble.content += delta.content;
+      renderAssistant(bubble, false);
     }
   }
 
@@ -126,9 +337,31 @@
     sendButton.disabled = true;
     clearHint();
     addMessage("user", content);
-    var bubble = addMessage("assistant", "");
+    var bubble = {
+      el: addMessage("assistant", ""),
+      content: "",
+      reasoning: "",
+      failed: false
+    };
     var body = { content: content, model: modelSelect.value, _csrf: csrf };
     if (conversationId) body.conversation_id = conversationId;
+    function finish(errorText) {
+      streaming = false;
+      sendButton.disabled = false;
+      if (errorText) {
+        bubble.el.classList.add("np-msg-error");
+        bubble.el.textContent = errorText;
+      } else if (bubble.failed) {
+        bubble.el.classList.add("np-msg-error");
+        bubble.el.textContent = S.errorGeneric;
+      } else {
+        renderAssistant(bubble, true);
+        if (!bubble.el.textContent.trim()) {
+          bubble.el.classList.add("np-msg-error");
+          bubble.el.textContent = S.errorGeneric;
+        }
+      }
+    }
     fetch(API + "/account/chat/api/send", {
       method: "POST",
       credentials: "include",
@@ -137,19 +370,16 @@
     }).then(function (resp) {
       if (!resp.ok) {
         return resp.json().catch(function () { return null; }).then(function (data) {
-          bubble.classList.add("np-msg-error");
           if (resp.status === 401 || resp.status === 403) {
-            bubble.textContent = S.errorLogin;
+            finish(S.errorLogin);
             showGate();
           } else if (resp.status === 402 || resp.status === 429) {
-            bubble.textContent = S.errorQuota;
+            finish(S.errorQuota);
           } else if (data && typeof data.detail === "string") {
-            bubble.textContent = data.detail;
+            finish(data.detail);
           } else {
-            bubble.textContent = S.errorGeneric;
+            finish(S.errorGeneric);
           }
-          streaming = false;
-          sendButton.disabled = false;
         });
       }
       var reader = resp.body.getReader();
@@ -158,9 +388,7 @@
       function pump() {
         return reader.read().then(function (result) {
           if (result.done) {
-            streaming = false;
-            sendButton.disabled = false;
-            if (!bubble.textContent) bubble.textContent = S.errorGeneric;
+            finish(null);
             return;
           }
           buffer += decoder.decode(result.value, { stream: true });
@@ -172,16 +400,12 @@
           }
           return pump();
         }).catch(function () {
-          streaming = false;
-          sendButton.disabled = false;
+          finish(null);
         });
       }
       return pump();
     }).catch(function () {
-      bubble.classList.add("np-msg-error");
-      bubble.textContent = S.errorGeneric;
-      streaming = false;
-      sendButton.disabled = false;
+      finish(S.errorGeneric);
     });
   }
 

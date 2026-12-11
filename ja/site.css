@@ -322,3 +322,23 @@ img.mark { object-fit: cover; background: none; }
 .np-msg-assistant { align-self: flex-start; background: rgba(244, 244, 245, .04); border: 1px solid var(--line); }
 .np-msg-error { color: #f87171; }
 .chat-widget-page .chat-messages { min-height: 22rem; max-height: 55vh; }
+
+/* Rendered Markdown inside assistant bubbles (chat page widget). */
+.np-msg-assistant { white-space: normal; }
+.np-msg-assistant p { margin: .4rem 0; }
+.np-msg-assistant p:first-child { margin-top: 0; }
+.np-msg-assistant p:last-child { margin-bottom: 0; }
+.np-msg-assistant ul, .np-msg-assistant ol { margin: .4rem 0; padding-left: 1.3rem; }
+.np-msg-assistant table { display: block; overflow-x: auto; border-collapse: collapse; margin: .6rem 0; font-size: .92rem; }
+.np-msg-assistant th, .np-msg-assistant td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; }
+.np-msg-assistant th { background: var(--panel-bright); }
+.np-msg-assistant code { background: var(--panel-bright); border: 1px solid var(--line); border-radius: .3rem; padding: .05rem .35rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; }
+.np-msg-assistant pre { background: #101014; border: 1px solid var(--line); border-radius: .6rem; padding: .8rem; overflow-x: auto; margin: .6rem 0; }
+.np-msg-assistant pre code { background: none; border: none; padding: 0; }
+.np-msg-assistant blockquote { border-left: 3px solid var(--line-bright); margin: .6rem 0; padding-left: .8rem; color: var(--muted); }
+.np-msg-assistant h3, .np-msg-assistant h4, .np-msg-assistant h5, .np-msg-assistant h6 { margin: .7rem 0 .3rem; font-size: 1.02rem; }
+.np-msg-assistant a { color: inherit; text-decoration: underline; }
+.np-msg-assistant hr { border: none; border-top: 1px solid var(--line); margin: .8rem 0; }
+.np-think { border: 1px solid var(--line); border-radius: .6rem; padding: .45rem .8rem; margin: .4rem 0; background: rgba(244, 244, 245, .02); }
+.np-think summary { cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.np-think-body { white-space: pre-wrap; word-break: break-word; color: var(--muted); font-size: .9rem; line-height: 1.6; margin-top: .45rem; }
