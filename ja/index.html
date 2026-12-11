@@ -34,7 +34,7 @@
         <a href="./" aria-current="page">ホーム</a>
 <a href="./models/">モデル</a>
 <a href="./pricing/">料金</a>
-<a href="#chat">チャット</a>
+<a href="./chat/">チャット</a>
 <a href="./guide/">利用案内</a>
       </nav>
       <div class="header-actions">
@@ -136,27 +136,6 @@
         <div class="actions"><a class="button" href="pricing/">料金とモデル別単価を見る</a></div>
       </div>
     </section>
-    <section class="section" id="chat">
-      <div class="wrap">
-        <div class="section-head"><h2>チャットで試す</h2><p>APIキーを使わなくても、ブラウザからそのままモデルと会話できます。利用分はAPIと同じ利用枠・料金で計算され、利用履歴に残ります。</p></div>
-        <div class="chat-widget" id="np-chat">
-          <div class="chat-messages" id="np-chat-messages">
-            <p class="chat-hint">モデルを選んで、メッセージを送ってみてください。</p>
-          </div>
-          <div class="chat-gate" id="np-chat-gate" hidden>
-            <p class="chat-gate-text">チャットを使うにはログインしてください。</p>
-            <a class="button primary" href="https://app.nagiport.com/auth/sign-in">ログイン</a>
-          </div>
-          <form class="chat-form" id="np-chat-form">
-            <label class="chat-model"><span>モデル</span><select id="np-chat-model" disabled></select></label>
-            <div class="chat-input-row">
-              <textarea id="np-chat-input" rows="2" placeholder="メッセージを入力" disabled></textarea>
-              <button class="button primary" id="np-chat-send" type="submit" disabled>送信</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
@@ -165,7 +144,7 @@
         <a href="./" aria-current="page">ホーム</a>
 <a href="./models/">モデル</a>
 <a href="./pricing/">料金</a>
-<a href="#chat">チャット</a>
+<a href="./chat/">チャット</a>
 <a href="./guide/">利用案内</a>
         <a href="./legal/terms/">利用規約</a>
         <a href="./legal/tokushoho/">特定商取引法に基づく表記</a>
@@ -174,7 +153,6 @@
       <a class="language" href="../en/" lang="en" hreflang="en-US">English</a>
     </div>
   </footer>
-  <script src="../chat-widget.js?v=20261211" defer></script>
   <script src="../session-link.js?v=20261211" defer></script>
 </body>
 </html>

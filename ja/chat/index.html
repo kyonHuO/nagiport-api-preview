@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ブラウザからそのままモデルと会話できます。APIキーは不要で、利用分はAPIと同じ利用枠・料金で計算されます。">
+  <meta name="theme-color" content="#101012">
+  <title>チャット｜Nagiport API</title>
+  <link rel="canonical" href="https://nagiport.com/ja/chat/">
+  <link rel="stylesheet" href="../site.css?v=20261211-chatpage">
+  <link rel="stylesheet" href="../header-login.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nagiport">
+  <meta property="og:title" content="チャット｜Nagiport API">
+  <meta property="og:description" content="ブラウザからそのままモデルと会話できます。APIキーは不要で、利用分はAPIと同じ利用枠・料金で計算されます。">
+  <meta property="og:url" content="https://nagiport.com/ja/chat/">
+  <meta property="og:image" content="https://nagiport.com/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="チャット｜Nagiport API">
+  <meta name="twitter:description" content="ブラウザからそのままモデルと会話できます。APIキーは不要で、利用分はAPIと同じ利用枠・料金で計算されます。">
+  <meta name="twitter:image" content="https://nagiport.com/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "チャット｜Nagiport API", "description": "ブラウザからそのままモデルと会話できます。APIキーは不要で、利用分はAPIと同じ利用枠・料金で計算されます。", "url": "https://nagiport.com/ja/chat/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "Nagiport", "url": "https://nagiport.com/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><img class="mark" src="/favicon-192.png" alt="" aria-hidden="true">Nagiport</a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <a href="../">ホーム</a>
+<a href="../models/">モデル</a>
+<a href="../pricing/">料金</a>
+<a href="./" aria-current="page">チャット</a>
+<a href="../guide/">利用案内</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language" href="../../en/chat/" lang="en" hreflang="en-US">English</a>
+        <a class="header-login" href="../console-preview/login/" aria-label="ログイン"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1.25A4.75 4.75 0 0 1 9.75 14h4.5A4.75 4.75 0 0 1 19 18.75V20"/></svg><span>ログイン</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap intro"><h1>チャット</h1><p>APIキーを使わなくても、ブラウザからそのままモデルと会話できます。利用分はAPIと同じ利用枠・料金で計算され、利用履歴に残ります。無料モデルは登録だけで使えます。</p></div>
+    <section class="wrap section">
+        <div class="chat-widget chat-widget-page" id="np-chat">
+          <div class="chat-messages" id="np-chat-messages">
+            <p class="chat-hint">モデルを選んで、メッセージを送ってみてください。</p>
+          </div>
+          <div class="chat-gate" id="np-chat-gate" hidden>
+            <p class="chat-gate-text">チャットを使うにはログインしてください。</p>
+            <a class="button primary" href="https://app.nagiport.com/auth/sign-in">ログイン</a>
+          </div>
+          <form class="chat-form" id="np-chat-form">
+            <label class="chat-model"><span>モデル</span><select id="np-chat-model" disabled></select></label>
+            <div class="chat-input-row">
+              <textarea id="np-chat-input" rows="3" placeholder="メッセージを入力" disabled></textarea>
+              <button class="button primary" id="np-chat-send" type="submit" disabled>送信</button>
+            </div>
+          </form>
+        </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <small>© 2026 Nagiport</small>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="../">ホーム</a>
+<a href="../models/">モデル</a>
+<a href="../pricing/">料金</a>
+<a href="./" aria-current="page">チャット</a>
+<a href="../guide/">利用案内</a>
+        <a href="../legal/terms/">利用規約</a>
+        <a href="../legal/tokushoho/">特定商取引法に基づく表記</a>
+        <a href="../../openrouter-pages/privacy.html">データ取扱い</a>
+      </nav>
+      <a class="language" href="../../en/chat/" lang="en" hreflang="en-US">English</a>
+    </div>
+  </footer>
+  <script src="../../chat-widget.js?v=20261211" defer></script>
+  <script src="../../session-link.js?v=20261211" defer></script>
+</body>
+</html>

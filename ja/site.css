@@ -321,3 +321,4 @@ img.mark { object-fit: cover; background: none; }
 .np-msg-user { align-self: flex-end; background: var(--panel-bright); border: 1px solid var(--line-bright); }
 .np-msg-assistant { align-self: flex-start; background: rgba(244, 244, 245, .04); border: 1px solid var(--line); }
 .np-msg-error { color: #f87171; }
+.chat-widget-page .chat-messages { min-height: 22rem; max-height: 55vh; }
