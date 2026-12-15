@@ -348,3 +348,8 @@ img.mark { object-fit: cover; background: none; }
 .copy-id-btn:hover{background:#d8eedd}
 .copy-id-btn.copied{color:#fff;background:#256d46;border-color:#256d46}
 .model-heading code{overflow-wrap:anywhere}
+.copy-id-btn{padding:.32rem .45rem;line-height:0}
+.copy-id-btn svg{display:block}
+.copy-id-btn .icon-check{display:none}
+.copy-id-btn.copied .icon-check{display:block}
+.copy-id-btn.copied .icon-copy{display:none}

@@ -1,9 +1,6 @@
-// One-tap copy for model IDs (used on the models pages).
+// One-tap copy for model IDs (used on the models pages). Icon-only button;
+// success is shown by swapping the copy icon for a check (CSS .copied).
 (function () {
-  var isEn = (document.documentElement.lang || "").indexOf("en") === 0;
-  var LABEL = isEn ? "Copy" : "コピー";
-  var DONE = isEn ? "Copied" : "コピーしました";
-
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
@@ -30,14 +27,8 @@
     var text = btn.getAttribute("data-copy") || "";
     if (!text) return;
     copyText(text).then(function () {
-      btn.textContent = DONE;
       btn.classList.add("copied");
-      setTimeout(function () {
-        btn.textContent = LABEL;
-        btn.classList.remove("copied");
-      }, 1600);
-    }).catch(function () {
-      btn.textContent = text;
-    });
+      setTimeout(function () { btn.classList.remove("copied"); }, 1600);
+    }).catch(function () {});
   });
 })();
