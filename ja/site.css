@@ -342,3 +342,9 @@ img.mark { object-fit: cover; background: none; }
 .np-think { border: 1px solid var(--line); border-radius: .6rem; padding: .45rem .8rem; margin: .4rem 0; background: rgba(244, 244, 245, .02); }
 .np-think summary { cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 700; }
 .np-think-body { white-space: pre-wrap; word-break: break-word; color: var(--muted); font-size: .9rem; line-height: 1.6; margin-top: .45rem; }
+
+/* Model ID copy button (models pages) */
+.copy-id-btn{margin-left:.45rem;padding:.14rem .6rem;font-size:.72rem;font-weight:700;line-height:1.5;color:#256d46;background:#e9f5ee;border:1px solid #bfe0cd;border-radius:999px;cursor:pointer;vertical-align:middle}
+.copy-id-btn:hover{background:#d8eedd}
+.copy-id-btn.copied{color:#fff;background:#256d46;border-color:#256d46}
+.model-heading code{overflow-wrap:anywhere}
