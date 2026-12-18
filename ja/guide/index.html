@@ -49,7 +49,7 @@
 <ol>
 <li><a href="https://app.nagiport.com">コンソール</a>で無料登録します（メールアドレス、Google、GitHubのいずれか）。</li>
 <li>コンソールの「APIキー」でAPIキーを発行します。</li>
-<li>お使いのクライアントやSDKに、ベースURLとAPIキーを設定します。ベースURLは <code>https://api.nagiport.com/v1</code> で、OpenAI互換です。OpenAIのSDKや対応クライアントは、ベースURLとキーを差し替えるだけで使えます。</li>
+<li>お使いのクライアントに設定します。OpenCode、Crush、Continue、Goose、Zed、Aider、Hermes Agent では、ターミナルで次のコマンドを実行し、APIキーを入力するだけで設定が完了します（既存設定はバックアップされます）。<pre class="code-block"><code>npx nagiport-setup</code></pre>Zed では、設定後にZed側でのAPIキー入力（または環境変数 <code>NAGIPORT_API_KEY</code> の設定）が別途必要です。上記以外のクライアントやSDKでは、ベースURL <code>https://api.nagiport.com/v1</code> とAPIキーを設定してください。OpenAI互換のため、ベースURLとキーを差し替えるだけで使えます。</li>
 <li>モデル名を指定してリクエストを送ります。使えるモデルは<a href="../models/">モデルページ</a>にあります。無料モデルは登録だけで使えます。</li>
 </ol>
 <pre class="code-block"><code>curl https://api.nagiport.com/v1/chat/completions \
